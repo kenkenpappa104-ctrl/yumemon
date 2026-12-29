@@ -6,3 +6,6 @@
 .ylg b{font-size:min(19vh,78px)}
 .evs{width:min(40vw,52vh)}.evz{width:30vh}
 .ypet{width:min(100%,50vh)!important;margin:auto}
+
+.title .hero{background-size:cover!important;background-position:50% 39%!important}
+.title .hero::after{height:auto!important;background:linear-gradient(90deg,#6a5fc0e6 12%,#6a5fc000 52%)!important}

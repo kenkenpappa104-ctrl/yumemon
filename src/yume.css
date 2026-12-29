@@ -110,3 +110,7 @@ html,body{background:#232a5c;font-family:"Zen Maru Gothic","Hiragino Maru Gothic
 .hand .gc.ywo{box-shadow:0 0 0 3px #ffe27a,0 0 8px 1px #ffd23c99}
 .en.ywe .nm{animation:ywe .7s ease-in-out infinite}@keyframes ywe{50%{box-shadow:0 0 0 3px #ff5f7f,0 0 14px 4px #ffd23c;transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.hand .gc.ywk{animation:none;box-shadow:0 0 0 4px #fff27a,0 0 16px 6px #ffd23c}.en.ywe .nm{animation:none}}
+
+/* 本物の表紙 */
+.title .hero{background-size:auto 82%!important;background-position:84% 0!important;background-color:#c99fd0!important}
+.title .hero::after{height:44%!important;background:linear-gradient(#0000 34%,#d9a9d0 60%,#8f6fc0 82%,#5a4a9a)!important}
