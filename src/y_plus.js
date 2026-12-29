@@ -11,6 +11,10 @@ const ySh=()=>rnd(Object.values(S.yr||{}).some(v=>v>1)?12:24)?{}:{sh:1}; // 出�
 const yGot=(w,t)=>{if(!w.sh)return t;const o=S.own[w.id],n=!o.sh;o.sh=1;return t+(n?'<br><b style="color:#d9577a">ゆめいろの子</b>だ！ きらきらの、とくべつな色だよ。':'')};
 meet=(f=>async w=>{if(w.sh){SHW=w.id;if(!S.tut.ysh){S.tut.ysh=1;save();await say(-1,['わあ、見て見て！ あの子、いつもと色がちがうよ〜！','<b>ゆめいろ</b>の子だ。めったに会えない、きらきらの子なんだよ。なかよくなれると、いいね〜。'])}}try{return await f(w)}finally{SHW=-1}})(meet);
 ACT.yso=v=>{const o=S.own[v];if(!o||!o.sh)return;o.so=o.so?0:1;save();sfx('get');ACT.noct(v)};
+/* 札の属性：ふちの色と、右上のしるし。弱点を突ける札は光る（ねらっている相手なら強く「弱点」、ほかの相手だけならうすく） */
+cardH=(f=>(k,...a)=>{const e=EL[SK[k.s].e];return f(k,...a)+`<span class="ye" style="--e:${e.c}"><b>${e.n}</b></span>`})(cardH);
+const yHit=(k,e)=>e.hp>0&&weakOf(e.el)===SK[k.s].e,yWk=k=>{const s=SK[k.s];if(!B||!(s.p||s.dp)||k.sl||cost(k)>B.en)return'';const t=B.es[B.tg],any=B.es.some(e=>yHit(k,e));return(s.t==='one'?t&&yHit(k,t):any)?' ywk':any?' ywo':''};
+upd=(f=>(...a)=>{const r=f(...a);if(B&&$('.ens')){const k=B.h[B.sel],w=k&&/yw/.test(yWk(k));$$('.en').forEach((n,i)=>n.classList.toggle('ywe',!!w&&!!B.es[i]&&yHit(k,B.es[i])))}return r})(upd);
 /* なでる：よろこんで、ひとこと。その日のはじめは、経験値も少し */
 const YPT=[['えへへ、くすぐったーい！','もっともっと！','キミの手、あったかいね！','ぼうけん、いつ行く？ いま？'],['えへ……。もうちょっとだけ……','な、なでてくれるの……？ うれしい……','ぽかぽかする……。ねむくなっちゃう……','……ずっと、こうしてたいな'],['ふふん、いい手つきね。','とくべつに、なでさせてあげる。','……もうおわり？ べつに、いいけど。','毛なみのみだれは、ゆるさないわよ。……でも、いまはいいわ。']];
 const yHeart=(b,n=7)=>{const r=b.getBoundingClientRect(),q=app.getBoundingClientRect();for(let i=0;i<n;i++)el(`<i class="yht" style="left:${(r.left-q.left)/Z+r.width/Z*(.2+Math.random()*.6)}px;top:${(r.top-q.top)/Z+r.height/Z*(.25+Math.random()*.4)}px;animation-delay:${i*.07}s;--dx:${rnd(60)-30}px">${i%3?'♥':'★'}</i>`,fx,1700)};
