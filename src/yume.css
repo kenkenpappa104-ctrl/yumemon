@@ -114,3 +114,24 @@ html,body{background:#232a5c;font-family:"Zen Maru Gothic","Hiragino Maru Gothic
 /* 本物の表紙 */
 .title .hero{background-size:auto 82%!important;background-position:84% 0!important;background-color:#c99fd0!important}
 .title .hero::after{height:44%!important;background:linear-gradient(#0000 34%,#d9a9d0 60%,#8f6fc0 82%,#5a4a9a)!important}
+
+/* HPは1体ずつ：前の3びきの顔とHP（m_hp.js） */
+.bh{min-width:0}.yms{display:flex;gap:5px}.ym{position:relative;flex:1;min-width:0;height:50px;border-radius:12px;background:radial-gradient(90% 80% at 50% 35%,#fff,color-mix(in srgb,var(--e) 55%,#fff) 60%,var(--e));box-shadow:0 0 0 2px #fff8ea;transition:transform .2s}
+.ym .a{position:absolute;inset:0 0 7px;overflow:hidden;border-radius:12px 12px 0 0;display:grid;place-items:center}.ym .a svg{width:100%;max-width:54px}
+.ym .n{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:900 15px/1 var(--num);color:#fff;text-shadow:-1.5px -1px 0 #5a3d3a,1.5px -1px 0 #5a3d3a,-1.5px 1.5px 0 #5a3d3a,1.5px 1.5px 0 #5a3d3a,0 0 4px #5a3d3a}
+.ym .bar{position:absolute;left:3px;right:3px;bottom:2px;height:5px;margin:0;box-shadow:0 0 0 1.5px #7a5a58}.ym.lw .bar i{background:linear-gradient(#ff9a9a,#e8506a)}
+.ym em{position:absolute;right:-4px;top:-9px;z-index:2;font:900 12.5px/1 var(--num);font-style:normal;color:#fff;background:#e8506a;padding:3px 5px;border-radius:99px;box-shadow:0 0 0 1.5px #fff}.ym em[hidden]{display:none}
+.ym.ko{box-shadow:0 0 0 2.5px #ff5f7f}.ym.ko em{animation:pul .45s infinite alternate}
+.ym.zz{filter:grayscale(.8) brightness(.75);transform:translateY(2px)}.ym.zz .bar{opacity:.4}
+.ym.ht{animation:ymht .35s}@keyframes ymht{25%{transform:translateX(-5px) rotate(-3deg);filter:brightness(1.7)}60%{transform:translateX(5px) rotate(3deg)}}
+.num.ymn{font-size:27px;color:#ff7f9d}
+.bh .bf{margin-top:3px}
+.en .it .tgf{display:inline-block;width:23px;height:23px;margin:-2px -5px -2px 0;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #ff5f7f;flex:none}.en .it .tgf svg{display:block;width:100%;height:100%}.en .it .tga{background:#e8506a;color:#fff}
+.pile .ybn{display:flex;align-items:center;gap:3px;opacity:1}.ybn i{width:19px;height:19px;border-radius:50%;overflow:hidden;background:#fff8ea}.ybn i svg{display:block;width:100%;height:100%}.ybn .zz{filter:grayscale(1) brightness(.6)}
+/* 交代をえらぶ */
+.swh{display:flex;align-items:center;gap:10px}.swh>svg{width:74px;flex:none;filter:grayscale(.7) brightness(.9);transform:rotate(-14deg)}.swh p{margin:0}
+.swp .btn{position:relative;padding:8px 16px 8px 84px;text-align:left;min-height:66px;border-radius:22px}.swa{position:absolute;left:10px;top:50%;width:62px;height:62px;margin-top:-31px;border-radius:50%;overflow:hidden;background:#fff8ea;box-shadow:0 0 0 2px #7a5a58}.swa svg{display:block;width:100%;height:100%}.swt{display:flex;align-items:center;gap:6px;font-size:17px}.swp em{font-style:normal;color:#fff3a8}
+/* 編成 */
+.yhp{position:absolute;left:7px;right:7px;bottom:3px;height:5px;border-radius:9px;background:#5a3d3a33;overflow:hidden;z-index:2}.yhp i{display:block;height:100%;border-radius:9px;background:#4fbb6d}.yhp .lw{background:#e8506a}.nc:has(.yhp) .nm{padding-bottom:10px}
+.ybx{display:grid;place-items:center;background:#ffffff18;color:#fff9;box-shadow:inset 0 0 0 2.5px #fff6;font-weight:900}.scs{margin-left:10px;font-size:12px;font-weight:700;opacity:.85}
+@media(max-width:350px){.ym .n{font-size:13px}.yms{gap:3px}.ym em{font-size:11px;padding:2px 4px}}

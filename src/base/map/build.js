@@ -42,13 +42,37 @@ const P=[
 ['f_battle.js',"await wipe(board);busy=true;f(true);return true}","await wipe(r.mp?mBack:board);busy=true;f(true);return true}"],
 ['f_battle.js',"S.run=null;mode='hub';save();if(sd){","S.run=null;mode='hub';S.mp.hf=1;save();if(sd){"],
 ['f_battle.js',"アジトに戻りました。記録は残っています。盤の途中なら「出撃」から続けられます。","地図に戻りました。記録は残っています。盤の途中なら、地図から続けられます。"],
+// HPは1体ずつ・控え3体（m_hp.js）
+["c_data.js","PT=()=>(sideS()","PT=()=>B&&B.tm?tmL():(sideS()"],
+["c_data.js","const xpP=()=>S.run&&S.run.pt||S.party;","const xpP=()=>S.run&&S.run.pt||(B&&B.tm?[...new Set([...S.party,...B.ent])]:S.party);"],
+["c_data.js","const maxHP=","let maxHP="],
+["c_data.js","const gain=","let gain="],
+["e_board.js","const heal=","let heal="],
+["e_board.js","const newRun=","let newRun="],
+["e_board.js","const r=S.run,m=maxHP(),u=relUp(i);","hsFix();const r=S.run,m=maxHP(),u=relUp(i);"],
+["d_hub.js",":'編成に入れる'}<small>${inP?'奥義を使う役':'誰かと交代'}</small>",":BN().includes(id)?'場所をかえる':'編成に入れる'}<small>${inP?'奥義を使う役':BN().includes(id)?'いまは控え':'前か、控えに'}</small>"],
+["d_hub.js","性格 ${PERS[s.per]}<br>共鳴 +${o.plus}/5","性格 ${PERS[s.per]}<br>HP <b>${hpNow(id)}/${hpM(id)}</b>　共鳴 +${o.plus}/5"],
+["f_battle.js"," B={k,lv,es:"," B={tm:[...PT()],bc:BN(),ent:[],ded:[],k,lv,es:"],
+["f_battle.js","else e.it=habit(e.el)};","else e.it=habit(e.el);aim_(e)};"],
+["f_battle.js","<div class=\"bh\"><div class=\"l\"><span>HP</span><span class=\"n\"></span></div><div class=\"bar\"><i class=\"g\"></i></div><div class=\"bf\"></div></div>","<div class=\"bh\"><div class=\"yms\"></div><div class=\"bf\"></div></div>"],
+["f_battle.js","$('.bh .n').textContent=`${Math.max(0,r.hp)}/${m}`;$('.bh .bar i').style.width=Math.max(0,r.hp/m*100)+'%';","tmU();"],
+["f_battle.js","inc-B.bl>=r.hp?'dead':''","$('.ym.ko')?'dead':''"],
+["f_battle.js","if(t&&t.x&&t.k==='at'&&!e.dn)I.innerHTML+=`<b class=\"rd\">${RD[t.x]}</b>`;","if(t&&t.x&&t.k==='at'&&!e.dn)I.innerHTML+=`<b class=\"rd\">${RD[t.x]}</b>`;I.innerHTML+=tgF(e,t);"],
+["f_battle.js","<span>山札 ${B.dr.length}</span>${tri_()","<span>山札 ${B.dr.length}</span>${bnH()}${tri_()"],
+["f_battle.js","let gt=0;const G4=gB(124)===e;for(let q=0;q<t.h;q++){","let gt=0;const G4=gB(124)===e,Q_=tgL(e,t);for(let q=0;q<t.h&&Q_.some(i=>hsG(i)>0);q++){"],
+["f_battle.js","if(d){gt=1;r.hp-=d;gG(4);B.hurt=1;num(-1,'-'+d);sfx('hurt');shake()}","if(d){gt=1;hitM(Q_,d);gG(4);B.hurt=1;sfx('hurt');shake()}"],
+["f_battle.js","  if(r.hp<=0&&await phx())upd();\n  if(r.hp<=0){upd();await sleep(500);B=null;const f=btEnd;btEnd=null;await lose();f(false);return}\n",""],
+["f_battle.js"," gone_();if(B.mi)B.mi--;"," if(alive().length&&await fall_()){upd();await sleep(500);B=null;const f=btEnd;btEnd=null;await lose();f(false);return}\n gone_();if(B.mi)B.mi--;"],
+["f_battle.js","'控えにも経験値の半分が入る'}</span>","'おるすばんの子にも、経験値の半分が入る'}</span>${wakeT()}"],
+["f_battle.js"," B=null;const f=btEnd;btEnd=null;if(k===2){await clear()"," wake_h();B=null;const f=btEnd;btEnd=null;if(k===2){await clear()"],
+["f_battle.js"," if(S.st.win>=1)await tut('tw'"," await tut('hp',['<b>HPは1体ずつ</b>だよ〜。相手のふきだしの<b>顔</b>が、ねらわれている子。左上の<b>赤い数字</b>が、受けるダメージね。','防御は、みんなを守るよ。<b>大技</b>は、みんなに分かれて当たるの。','HPがなくなった子は、ねむっちゃう。でも、<b>控えの子</b>がいれば、選んで交代できるよ。控えは「仲間」の画面で、3体まで決められるからね〜。']);if(S.st.win>=1)await tut('tw'"],
 ];
 const JS='b_art.js c2_story.js c3_talk.js c4_act2.js c5_book.js c6_alt.js c7_last.js c8_act3.js c9_first.js c_data.js d_hub.js e_board.js f2_first.js f_battle.js'.split(' '),src={};
 JS.forEach(f=>src[f]=rd(f));
 for(const[f,a,b,opt]of P){const n=src[f].split(a).length-1;if(opt&&!n)continue;if(n!==1)die(`${f} に「${a.slice(0,50)}」が ${n} 回`);src[f]=src[f].replace(a,()=>b)}
 // 地図の部分は、起動のすぐ前に入れる
 const BOOT='/* ===== 起動 ===== */';if(src['f_battle.js'].split(BOOT).length!==2)die('起動の印がない');
-const map="const PWA={can:()=>false,ask(){}};\n"+my('m_data.js')+my('m_side.js')+my('m_skill.js')+my('m_grow.js')+my('m_list.js')+my('m_map.js');
+const map="const PWA={can:()=>false,ask(){}};\n"+my('m_hp.js')+my('m_data.js')+my('m_side.js')+my('m_skill.js')+my('m_grow.js')+my('m_list.js')+my('m_map.js');
 src['f_battle.js']=src['f_battle.js'].replace(BOOT,()=>map+BOOT);
 const body=JS.map(f=>src[f]).join('');
 const bust=(rd('mkimg.py').match(/const BUST=\{.*?\};/)||die('BUST がない'))[0];
