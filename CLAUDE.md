@@ -50,6 +50,8 @@
   - 次の町を開くとき：`YMAX` を上げ、`OPN`・`BOSST`・`EDN`・`AFTER`・`GIM`・`STAGES` の文と背景を足す。番外編は `YSD`（題・説明・3つの会話）、ユメ話は `YTK`、番外編の主の得意技の名まえ（`y3` など）も。試験の町の番号も足す
   - 試験：`node src/t_yume.js 0,1,6,7` と `… 2,3,4,5`（あわせて約1分半。番号は 0〜2＝1つ目の町、3＝決まり、4・5＝2つ目の町、6・7＝番外編）
 
+- **足りない絵のまとめ**：`python3 src/mkprompt.py` が `art/` を見て、まだない絵の指示文だけを `docs/いま必要な絵.txt` と `docs/prompts.html`（公開ページ `…/yumemon/docs/prompts.html`、コピーのボタンつき）に書く。**絵を組み込んだら流しなおす**。もとの文は「絵の指示文1・3・4」。本物の表紙を入れたら、空のファイル `art/.cover` を置く
+
 ## 測る・確かめる
 - 難しさ：`node src/base/map/sim.js night 0,1 80 smart`、`… side s1,s2 80 smart`（先に `node src/build.js`）
 - Playwright がいる。`cut.py` には `pip install numpy scipy pillow`
