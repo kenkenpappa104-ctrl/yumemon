@@ -80,14 +80,15 @@ h3{margin:0;font-size:16px;line-height:1.4}h3 i{font-style:normal;display:inline
 .b{display:flex;align-items:center;gap:14px}button{font:inherit;font-size:16px;color:#fff;background:#e8607f;border:0;border-radius:99px;padding:10px 30px;min-height:46px;cursor:pointer}button.d{background:#3f9a5c}
 label{display:flex;align-items:center;gap:7px;min-height:44px}input{width:22px;height:22px}details{margin-top:8px}summary{min-height:32px;cursor:pointer;color:#5b55a8;font-size:14px}pre{white-space:pre-wrap;font:inherit;font-weight:400;font-size:14px;margin:4px 0 0;user-select:text;-webkit-user-select:text}
 </style></head><body><main><h1>いま必要な絵の指示文</h1><p class="l">のこり<b id="n"></b>枚。「コピー」を押すと、共通の文もふくめて1枚ぶんが入ります。画像生成に貼りつけて、書いてある参考画像をいっしょに渡してください。</p>
-%s</main><script>
-const K='yumemon-prompts',G=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}},A=[...document.querySelectorAll('article')];
+%s
+</main><script>
+const K='yumemon-prompts',G=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}},A=[...document.querySelectorAll('article[data-k]')];
 const dr=()=>{const s=G();let n=0;A.forEach(a=>{const o=!!s[a.dataset.k];a.classList.toggle('ok',o);a.querySelector('input').checked=o;n+=!o});document.getElementById('n').textContent=n};
 A.forEach(a=>{const b=a.querySelector('button'),t=a.querySelector('pre');b.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(t.textContent)}catch(e){a.querySelector('details').open=true;const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(e){ok=0}}b.textContent=ok?'コピーした！':'文を長押しでコピー';b.classList.add('d');setTimeout(()=>{b.textContent='コピー';b.classList.remove('d')},1800)};
 a.querySelector('input').onchange=e=>{const s=G();if(e.target.checked)s[a.dataset.k]=1;else delete s[a.dataset.k];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}dr()}});dr();
 </script></body></html>
 '''
-open(os.path.join(D, 'prompts.html'), 'w').write(P.replace('%s', '\n'.join(H)))
+open(os.path.join(D, 'prompts.html'), 'w').write(P.replace('%s', '\n'.join(H) or '<article><h3>ぜんぶ、そろいました！</h3><p class="m">いま必要な絵は、ありません。つぎの町の指示文ができたら、ここにならびます。</p></article>'))
 c = {}
 for o in OUT: c[o[0]] = c.get(o[0], 0) + 1
 print(len(OUT), '枚', json.dumps(c, ensure_ascii=False))
