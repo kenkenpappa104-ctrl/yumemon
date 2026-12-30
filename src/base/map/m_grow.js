@@ -1,13 +1,13 @@
 /* ===== 昇格と合体 =====
-   S.own[id].up=昇格で増えた★。図鑑や敵の★（SP[id].r）は変わらない */
-const rkO=id=>SP[id].r+((S.own[id]||{}).up||0);
+   S.own[id].up=上げた段（0〜4）。rkO は 1〜5（★があったころの名残り） */
+const rkO=id=>1+((S.own[id]||{}).up||0);
 // 昇格：つぎの★ごとに [いる共鳴, コイン]。共鳴は減らない
 const PRO={2:[1,200],3:[2,500],4:[3,1200],5:[5,3000]};
-const fixUp=(id,o)=>{if(!o||!SP[id])return;o.up=Math.max(0,Math.min(5-SP[id].r,Math.floor(+o.up)||0));if(!o.up)delete o.up;const okP=p=>Number.isInteger(p)&&p>0&&p<7;if(o.ex&&!(Array.isArray(o.ex)&&SK[o.ex[0]]&&okP(o.ex[1])))o.ex=null;if(o.pm){for(const n in o.pm)if(!okP(o.pm[n])||!(+n<18||+n===EXN&&o.ex))delete o.pm[n];if(!Object.keys(o.pm).length)delete o.pm}};
-const proSec=id=>{const o=S.own[id],r=rkO(id);if(r>4)return'';const[q,c]=PRO[r+1],ok=o.plus>=q&&S.coin>=c;return `<button class="btn ${o.plus>=q?'r':'k'}" data-a="pro" data-v="${id}" ${ok?'':'disabled'} style="margin-bottom:8px">昇格　★${r} → ★${r+1}<small>${o.plus>=q?`コイン${c}枚${S.coin<c?`（所持${S.coin}枚）`:''}`:`共鳴 +${q} でできる（いま +${o.plus}）・コイン${c}枚`}</small></button>`};
+const fixUp=(id,o)=>{if(!o||!SP[id])return;o.up=Math.max(0,Math.min(4,Math.floor(+o.up)||0));if(!o.up)delete o.up;const okP=p=>Number.isInteger(p)&&p>0&&p<7;if(o.ex&&!(Array.isArray(o.ex)&&SK[o.ex[0]]&&okP(o.ex[1])))o.ex=null;if(o.pm){for(const n in o.pm)if(!okP(o.pm[n])||!(+n<18||+n===EXN&&o.ex))delete o.pm[n];if(!Object.keys(o.pm).length)delete o.pm}};
+const proSec=id=>{const o=S.own[id],r=rkO(id);if(r>4)return'';const[q,c]=PRO[r+1],ok=o.plus>=q&&S.coin>=c;return `<button class="btn ${o.plus>=q?'r':'k'}" data-a="pro" data-v="${id}" ${ok?'':'disabled'} style="margin-bottom:8px">昇格　${r-1} → ${r}（4まで）<small>${o.plus>=q?`コイン${c}枚${S.coin<c?`（所持${S.coin}枚）`:''}`:`共鳴 +${q} でできる（いま +${o.plus}）・コイン${c}枚`}</small></button>`};
 ACT.pro=async v=>{const id=+v,o=S.own[id],r=rkO(id);if(!o||r>4)return;const[q,c]=PRO[r+1];if(o.plus<q||S.coin<c)return;const a=pow(id),h=hpM(id);o.up=(o.up||0)+1;const b=pow(id),h2=hpM(id);o.up--;if(!o.up)delete o.up;
- if(await ask(`<div class="mt">${rs('昇格')}</div><div class="mart">${art(id)}</div><div class="pane"><h2>${disp(id)}</h2>${stars(r)} → ${stars(r+1)}<br>札の威力 <b>+${Math.round((b/a-1)*100)}%</b>${h2>h?`・最大HP <b>+${h2-h}</b>`:''}<br><span style="font-size:13px">共鳴は減りません。</span></div>`,[{t:'昇格させる',s:`コイン${c}枚（所持${S.coin}枚）`,c:'r'},{t:'やめておく'}]))return;
- S.coin-=c;o.up=(o.up||0)+1;inc('pro');fixRun();flash();sfx('all');await cutin(id,`★${r+1}！`);sfx('win');ACT.noct(id);toast(`${SP[id].n}が★${r+1}になった`);trophies()};
+ if(await ask(`<div class="mt">${rs('昇格')}</div><div class="mart">${art(id)}</div><div class="pane"><h2>${disp(id)}</h2>昇格 <b>${r-1} → ${r}</b><br>札の威力 <b>+${Math.round((b/a-1)*100)}%</b>${h2>h?`・最大HP <b>+${h2-h}</b>`:''}<br><span style="font-size:13px">共鳴は減りません。</span></div>`,[{t:'昇格させる',s:`コイン${c}枚（所持${S.coin}枚）`,c:'r'},{t:'やめておく'}]))return;
+ S.coin-=c;o.up=(o.up||0)+1;inc('pro');fixRun();flash();sfx('all');await cutin(id,`昇格${r}！`);sfx('win');ACT.noct(id);toast(`${SP[id].n}の昇格が${r}になった`);trophies()};
 /* 合体：2体の力を合わせて、上の★を呼ぶ。素材の2体は去らない。同じ相手をまた呼ぶと、共鳴が上がる */
 const FC={2:150,3:350,4:900},fuC=id=>(FC[SP[id].r]||900)*(1+(S.own[id]?S.own[id].plus+1:0)); // 初めては1倍、2度目は2倍…
 // 主は合体では来ない（倒して仲間にする）

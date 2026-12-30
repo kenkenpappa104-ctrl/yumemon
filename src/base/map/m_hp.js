@@ -5,7 +5,7 @@
    戦いの間：B.tm=前の3つの場所にいる番号 B.bc=まだ出ていない控え B.ent=途中で出た者 B.ded=たおれたままの者。PT() は、前にいて元気な者だけになる */
 const BNX=3,BN=()=>(S.bn||[]).filter((i,q,a)=>S.own[i]&&!S.party.includes(i)&&a.indexOf(i)===q).slice(0,BNX),TM6=()=>[...S.party,...BN()];
 // 1体の最大HP（3体の合計は、もとの最大HPと同じ）
-const hpM=id=>{const o=OW(id)||N(1);return Math.round((46/3+7+o.lv*3+(SP[id].r+(o.up||0))*2+(LINK(S.party)[2]===1?5:0)+4*S.party.filter(i=>TK(i)&&SP[i].tr==='hp').length)*(1+rx('mh')))};
+const hpM=id=>{const o=OW(id)||N(1);return Math.round((46/3+7+o.lv*3+(SP[id].r+(o.up||0))*2+(LINK(S.party)[2]===1?5:0)+4*S.party.filter(i=>TK(i)&&SP[i].tr==='hp').length)*kz(id)[0]/100*(1+rx('mh')))};
 const hsG=(id,r=S.run)=>{const m=hpM(id),v=r&&r.hs?r.hs[id]:null;return v==null?m:Math.max(0,Math.min(m,v))};
 const mpG=id=>{const q=S.mp.hr[id],m=hpM(id);return q==null?m:Math.max(1,Math.round(m*q))},hpNow=id=>S.run?hsG(id):mpG(id);
 const tmA=()=>B.tm.filter(i=>hsG(i)>0),tmL=()=>{const L=tmA();return L.length?L:B.tm},bnL=()=>B.bc.filter(i=>hsG(i)>0);
@@ -25,14 +25,14 @@ const hsIn=()=>Object.fromEntries(TM6().filter(i=>S.mp.hr[i]!=null).map(i=>[i,mp
 // 回復：戦いの間は、前にいる者のうち、いちばん弱っている者から
 heal=(f=>n=>{if(!(B&&B.tm))return f(n);const r=S.run;let q=Math.round(n),s=0;while(q>0){const L=tmA().filter(i=>hsG(i)<hpM(i)).sort((a,b)=>hsG(a)/hpM(a)-hsG(b)/hpM(b));if(!L.length)break;const i=L[0],d=Math.min(q,hpM(i)-hsG(i));r.hs[i]=hsG(i)+d;q-=d;s+=d}if(s)sfx('heal');return s})(heal);
 /* 敵のねらい：ふつうの攻撃は、前の1体。大技は、前の全員に分かれて当たる */
-const aim_=e=>{if(!B||!B.tm)return;const L=tmA();e.at_=L.length?B.tm.indexOf(pick(L)):0},tgL=(e,t=e.it)=>{const L=tmA();if(!L.length||t.k==='big')return L;const i=B.tm[e.at_||0];return[L.includes(i)?i:L[(e.at_||0)%L.length]]};
+const aim_=e=>{if(!B||!B.tm)return;const L=tmA();e.at_=L.length?B.tm.indexOf(pickW(L)):0},tgL=(e,t=e.it)=>{const L=tmA();if(!L.length||t.k==='big')return L;const i=B.tm[e.at_||0];return[L.includes(i)?i:L[(e.at_||0)%L.length]]};
 const share=(n,d)=>Math.max(1,Math.round(d/n));
-const hitM=(Q,d)=>{const L=Q.filter(i=>hsG(i)>0),n=share(L.length,d);for(const i of L){const v=S.run.hs[i]=Math.max(0,hsG(i)-n),t=$(`.ym[data-i="${i}"]`);if(t){t.classList.remove('ht');void t.offsetWidth;t.classList.add('ht');const a=t.getBoundingClientRect(),b=app.getBoundingClientRect(),q=el(`<div class="num ymn" style="left:${(a.left-b.left+a.width/2)/Z}px;top:${(a.top-b.top)/Z}px">-${n}</div>`,fx,860);if(!v)el(`<div class="num tx ymn" style="left:${(a.left-b.left+a.width/2)/Z}px;top:${(a.top-b.top)/Z-26}px;font-size:19px">ねむった…</div>`,fx,1100)}if(!v)buzz(40)}};
+const hitM=(Q,d,e,big)=>{const L=Q.filter(i=>hsG(i)>0),n0=share(L.length,d);for(const i of L){const n=dmM(i,n0,big);let v=Math.max(0,hsG(i)-n);B.rg[i]=(B.rg[i]||0)+1;if(!v&&ks(i,'guts')&&!(B.gt||{})[i]){(B.gt=B.gt||{})[i]=1;v=1;tmN(i,'ふんばった！','tx',26)}if(ks(i,'thorn')&&e)e.th_=(e.th_||0)+Math.round(ks(i,'thorn')*pwS(i,'f1'));S.run.hs[i]=v;const t=$(`.ym[data-i="${i}"]`);if(t){t.classList.remove('ht');void t.offsetWidth;t.classList.add('ht');const a=t.getBoundingClientRect(),b=app.getBoundingClientRect(),q=el(`<div class="num ymn" style="left:${(a.left-b.left+a.width/2)/Z}px;top:${(a.top-b.top)/Z}px">-${n}</div>`,fx,860);if(!v)el(`<div class="num tx ymn" style="left:${(a.left-b.left+a.width/2)/Z}px;top:${(a.top-b.top)/Z-26}px;font-size:19px">ねむった…</div>`,fx,1100)}if(!v)buzz(40)}};
 // このターンに、だれがいくつ受けるか（防御は、先に当たる攻撃から使う）
-const incM=()=>{let bl=B.bl;const o={};for(const e of B.es){const t=e.hp>0&&e.it&&!dkn(e)&&shI(e);if(!t||t.k!=='at'&&t.k!=='big')continue;const Q=tgL(e,t);for(let h=0;h<t.h;h++){let d=idmg(e,t);const b=Math.min(bl,d);bl-=b;d-=b;if(d&&Q.length)Q.forEach(i=>o[i]=(o[i]||0)+share(Q.length,d))}}return o};
+const incM=()=>{let bl=B.bl;const o={};for(const e of B.es){const t=e.hp>0&&e.it&&!dkn(e)&&shI(e);if(!t||t.k!=='at'&&t.k!=='big')continue;const Q=tgL(e,t);for(let h=0;h<t.h;h++){let d=idmg(e,t);const b=Math.min(bl,d);bl-=b;d-=b;if(d&&Q.length)Q.forEach(i=>o[i]=(o[i]||0)+dmM(i,share(Q.length,d),t.k==='big'))}}return o};
 const tgF=(e,t)=>{if(!B.tm||!t||t.k!=='at'&&t.k!=='big'||dkn(e))return'';if(t.k==='big')return'<b class="rd tga">全体</b>';const i=tgL(e,t)[0];return i==null||B.tm.length<2?'':`<i class="tgf" title="${SP[i].n}">${art(i,'',1)}</i>`};
 // 前の3体の顔とHP
-const tmU=()=>{const q=$('.yms');if(!q)return;const k=B.tm.map(i=>i+(B.ded.includes(i)?'x':'')).join();if(q._k!==k){q._k=k;q.innerHTML=B.tm.map((id,n)=>`<div class="ym" data-i="${id}" style="--e:${EL[SP[id].e].c}"><span class="a">${art(id,'',1)}</span><em></em><b class="n"></b><span class="bar"><i class="g"></i></span></div>`).join('')}
+const tmU=()=>{const q=$('.yms');if(!q)return;const k=B.tm.map(i=>i+(B.ded.includes(i)?'x':'')).join();if(q._k!==k){q._k=k;q.innerHTML=B.tm.map((id,n)=>`<button class="ym" data-a="ymi" data-v="${id}" data-i="${id}" style="--e:${EL[SP[id].e].c}"><span class="a">${art(id,'',1)}</span><em></em><b class="n"></b><span class="bar"><i class="g"></i></span></button>`).join('')}
  const I=incM();B.tm.forEach((id,n)=>{const c=q.children[n];if(!c)return;const v=hsG(id),m=hpM(id),d=v?I[id]||0:0;c.classList.toggle('zz',!v);c.classList.toggle('lw',v>0&&v<=m*.3);c.classList.toggle('ko',d>0&&d>=v);$('.n',c).textContent=v||'zzz';$('.g',c).style.width=v/m*100+'%';const e=$('em',c);e.textContent=d?'-'+d:'';e.hidden=!d})},
  bnH=()=>B.bc.length?`<span class="ybn">控え${B.bc.map(i=>`<i class="${hsG(i)?'':'zz'}">${art(i,'',1)}</i>`).join('')}</span>`:'';
 /* たおれた者の札をぬき、控えから選んだ者と入れかわる。前にも控えにも、だれもいなくなったら 1 を返す */
@@ -41,11 +41,11 @@ const dropK=id=>{for(const k of['h','dr','di','bn'])B[k]=B[k].filter(c=>c.o!==id
  relk=()=>{B.lk=tmA().length>2?LINK(tmA())[2]:1};
 const swpS=i=>{const w=B.es.some(e=>e.hp>0&&weakOf(e.el)===SP[i].e);return{w,v:(w?1:0)+hsG(i)/hpM(i)}};
 const fall_=async()=>{const r=S.run;if(r.hp<=0&&!bnL().length){if(!await phx())return 1;for(const i of B.ded)addK(i);B.ded=[];relk();upd();return 0}
- let ch=0;for(let q=0;q<B.tm.length;q++){const id=B.tm[q];if(hsG(id)>0||B.ded.includes(id))continue;ch=1;dropK(id);const L=bnL().sort((a,b)=>swpS(b).v-swpS(a).v);
+ let ch=0;for(let q=0;q<B.tm.length;q++){const id=B.tm[q];if(hsG(id)>0||B.ded.includes(id))continue;ch=1;dropK(id);B.fa++;if(ks(id,'gift'))for(const i of tmA())hlM(i,hpM(i)*ks(id,'gift')/100);const L=bnL().sort((a,b)=>swpS(b).v-swpS(a).v);
   if(!L.length){B.ded.push(id);toast(`<b>${disp(id)}</b>は、ねむってしまった<br><span style="font-size:13px">もう控えがいない。のこった子で、がんばろう</span>`);await sleep(500);continue}
-  const v=await ask(`<div class="mt">${rs('だれが出る？')}</div><div class="pane swh">${art(id,'',1)}<p><b>${disp(id)}</b>は、ねむってしまった。<br><span style="font-size:13px">かわりに出る子を、控えから選ぼう。出た子の札が、山札に入る。</span></p></div>`,L.map(i=>{const s=swpS(i);return{t:`<span class="swa">${art(i,'',1)}</span><span class="swt">${elB(SP[i].e)}${disp(i)} Lv${OW(i).lv}</span>`,s:`HP ${hsG(i)}/${hpM(i)}${s.w?'　<em>弱点を突ける！</em>':''}`,c:s.w?'r':''}}),'swp'),n=L[v]??L[0];
-  B.tm[q]=n;B.bc=B.bc.filter(i=>i!==n);B.ent.push(n);addK(n);upd();await cutin(n,'まかせて！')}
- if(ch){relk();upd()}return 0};
+  const v=await ask(`<div class="mt">${rs('だれが出る？')}</div><div class="pane swh">${art(id,'',1)}<p><b>${disp(id)}</b>は、ねむってしまった。<br><span style="font-size:13px">かわりに出る子を、控えから選ぼう。出た子の札が、山札に入る。</span></p></div>`,L.map(i=>{const s=swpS(i);return{t:`<span class="swa">${art(i,'',1)}</span><span class="swt">${elB(SP[i].e)}${disp(i)} Lv${OW(i).lv}</span>`,s:`HP ${hsG(i)}/${hpM(i)}　${kzN(i)}${s.w?'　<em>弱点を突ける！</em>':''}`,c:s.w?'r':''}}),'swp'),n=L[v]??L[0];
+  B.tm[q]=n;B.bc=B.bc.filter(i=>i!==n);B.ent.push(n);B.enT[n]=B.turn+1;B.nb+=ksN([n]);addK(n);upd();await cutin(n,'まかせて！')}
+ if(ch){relk();upd()}ksE();return 0};
 // 勝ったあと、ねむっていた者は、少しだけHPがもどって目をさます
 const wakeT=()=>{const L=TM6().filter(i=>hsG(i)<=0);return L.length?`<br><span style="font-size:13px">${L.map(i=>disp(i)).join('・')}は、目をさました（HPは少しだけ）</span>`:''},wake_h=()=>TM6().forEach(i=>{if(hsG(i)<=0)S.run.hs[i]=Math.max(1,Math.round(hpM(i)*.15))});
 /* 編成：前の3体と、控えの3体 */

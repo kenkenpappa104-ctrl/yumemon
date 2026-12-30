@@ -27,10 +27,10 @@ exports.P=[
 ["for(const q of u)if(q.a<8&&q.b>=8)await cutin(q.id,'覚醒！');","await evoFlush();"],["${u.a<8&&u.b>=8?'・覚醒！':''}",""],
 ["m.pend=0;if(!re&&n.t!=='inn')wWalk();busy=false;","m.pend=0;await evoFlush();if(!re&&n.t!=='inn')wWalk();busy=false;"],
 ["save();ACT.noct(v);sfx('get');flash();toast(u.nw?","save();ACT.noct(v);sfx('get');flash();evoFlush().then(n=>n&&ACT.noct(v));toast(u.nw?"],
-['${proSec(id)}<div class="sec">夜話 ${tn(id)}/4</div>','${yEvo(id)}${proSec(id)}<div class="sec">夜話 ${tn(id)}/1</div>'],["${TL.map((l,i)=>{const h=tn(id),op=","${TL.slice(0,1).map((l,i)=>{const h=tn(id),op="],
+['${proSec(id)}<div class="sec">夜話 ${tn(id)}/4</div>','${kzSec(id)}${yEvo(id)}${proSec(id)}<div class="sec">夜話 ${tn(id)}/1</div>'],["${TL.map((l,i)=>{const h=tn(id),op=","${TL.slice(0,1).map((l,i)=>{const h=tn(id),op="],
 ["${i<3?`<br><span style=\"font-size:13px\">つぎの${TN[i+1]}は、Lv${TL[i+1]}で聞けます。</span>`:''}",""],["`${tn(v)}/4話`","`${tn(v)}話`"],
 // 図鑑は、いま作ってある66体
-["${dexN()}/${SP.length}","${dexN()}/${YN}",3],["SP.filter(s=>dxE<0||s.e===dxE).map(s=>nc(s.id,","dxL().filter(s=>dxE<0||s.e===dxE).map(s=>dxC(s.id,"],["<div class=\"pane\"><h2>${kn?s.n:'？？？'}","<div class=\"pane\"><small class=\"dnb\">${dxS(+v)}</small><h2>${kn?s.n:'？？？'}"],["padding:6px 14px;font-size:14px\">${s.d}</p>","padding:6px 14px;font-size:14px\"><small class=\"dnb\">${dxS(id)}</small>${s.d}</p>"],["||SP[b].r-SP[a].r||a-b)","||SP[b].r-SP[a].r||dxN(a)-dxN(b))"],["h=nc(i,own?'':S.dex[i]?'d':'q','dexi')","h=dxC(i,own?'':S.dex[i]?'d':'q','dexi')"],["L.slice().sort((a,b)=>!!S.own[a[0]]-!!S.own[b[0]])","L.slice().sort((a,b)=>!!S.own[a[0]]-!!S.own[b[0]]||dxN(a[0])-dxN(b[0]))"],["const A=SP.filter(s=>s.e===e);","const A=SP.filter(s=>s.id<YN&&s.e===e);"],
+["${dexN()}/${SP.length}","${dexN()}/${YN}",3],["SP.filter(s=>dxE<0||s.e===dxE).map(s=>nc(s.id,","dxL().filter(s=>dxE<0||s.e===dxE).map(s=>dxC(s.id,"],["<div class=\"pane\"><h2>${kn?s.n:'？？？'}","<div class=\"pane\"><small class=\"dnb\">${dxS(+v)}</small><h2>${kn?s.n:'？？？'}"],["padding:6px 14px;font-size:14px\">${s.d}</p>","padding:6px 14px;font-size:14px\"><small class=\"dnb\">${dxS(id)}</small>${s.d}</p>"],["S.so===1?rkO(b)-rkO(a)","S.so===1?dxN(a)-dxN(b)"],["||SP[b].r-SP[a].r||a-b)","||SP[b].r-SP[a].r||dxN(a)-dxN(b))"],["h=nc(i,own?'':S.dex[i]?'d':'q','dexi')","h=dxC(i,own?'':S.dex[i]?'d':'q','dexi')"],["L.slice().sort((a,b)=>!!S.own[a[0]]-!!S.own[b[0]])","L.slice().sort((a,b)=>!!S.own[a[0]]-!!S.own[b[0]]||dxN(a[0])-dxN(b[0]))"],["const A=SP.filter(s=>s.e===e);","const A=SP.filter(s=>s.id<YN&&s.e===e);"],
 // 掛け声
 ["['紅蓮乱舞','氷華葬送','万雷喝采','天翔烈風','常闇蝕葬']","['もえもえハリケーン','ざぶざぶウェーブ','ビリビリサンダー','わさわさグリーン','すやすやナイト']"],
 ["k===2?'夜を奪還':'勝利'","k===2?'もやが晴れた':'やったね'"],["note(sd?'外伝 踏破':a2>=0?a2>5?'取りもどしたもの':'最後の一行':'夜明け前'","note(sd?'番外編 クリア':'もやが晴れた'"],
@@ -46,6 +46,7 @@ exports.P=[
 ["地図のはし","地図のはし",1]
 ].filter(p=>p[2]!==0);
 exports.V=[
+['昇格','きずなパワー'],
 ['<b>弱点</b>：突くとダウン','<b>札の色</b>：ふちの色と右上のしるしが、その札の属性。相手の弱点を突ける札は「弱点！」と光る。</li><li><b>弱点</b>：突くとダウン'],
 ['主との決戦','主とのたたかい'],['奥義を放つ','必殺技を使う'],['強敵を倒す','つよい子に勝つ'],["'主を倒す'","'主をおこす'"],['断られても顔なじみになり','断られても、少しずつなかよくなり'],['顔なじみ','なかよし度'],['修練','れんしゅう'],['仲間入り（重複は共鳴）','仲間入り'],['今夜だけ','この夢のあいだ'],['煙幕','もくもくスモーク'],['魔法の絵筆','まほうのえふで'],['双子ダイス','ふたごダイス'],['回復薬','はちみつミルク'],['主の威光','大きな背中'],['まだの者が先に並ぶ','まだの子が先に並ぶ'],['いくつかの地域に出る者は','いくつかの町に出る子は'],['まだ仲間でない者','まだ仲間でない子'],['地域の仲間','町の仲間'],['地域ごとに','町ごとに'],['左上の地域の名まえ','左上の町の名まえ'],['手強いが','つよいけど'],['手強い','つよい'],
 ['第${\'一二三四五六\'[i]}夜','${i+1}つめのもや'],['第${\'一二三四五六\'[n.nt]}夜','${n.nt+1}つめのもや'],['第${\'一二三四五六\'[v]}夜','${+v+1}つめのもや'],
