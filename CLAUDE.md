@@ -66,6 +66,11 @@
 
 - **足りない絵のまとめ**：`python3 src/mkprompt.py` が `art/` を見て、まだない絵の指示文だけを `docs/いま必要な絵.txt` と `docs/prompts.html`（公開ページ `…/yumemon/docs/prompts.html`、コピーのボタンつき）に書く。**絵を組み込んだら流しなおす**。もとの文は「絵の指示文1・3・4」。本物の表紙を入れたら、空のファイル `art/.cover` を置く
 
+## 設定資料集（book/）
+- 遊ぶ人の依頼、できた。公開ページ `…/yumemon/book/`。`book/index.html` は自動生成なので直接書きかえない。見た目と本文は `src/book.html`、組み立ては `src/mkbook.js`
+- 子・物語・個性・絵を変えたら、`node src/build.js && node src/mkbook.js` で作り直す（ゲームを開いて中身を読みとる）。絵は `art/` をそのまま使い、一覧用の小さい絵だけ `book/t/` に置く
+- 絵のある子だけが図鑑に出る。まだの子は「まだ、もやの中の子たち」に名まえと説明だけ。物語の芯（モコロのこと）は、押すと開く「ネタバレ」の中
+
 ## 測る・確かめる
 - 難しさ：`node src/base/map/sim.js night 0,1 80 smart`、`… side s1,s2 80 smart`（先に `node src/build.js`）
 - Playwright がいる。`cut.py` には `pip install numpy scipy pillow`
