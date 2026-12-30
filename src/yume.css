@@ -105,11 +105,10 @@ html,body{background:#232a5c;font-family:"Zen Maru Gothic","Hiragino Maru Gothic
 .gc .ye b{position:absolute;right:4px;top:4px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:var(--e);color:#fff;font:900 12.5px/1 var(--disp);text-shadow:0 1px 1px #0006;box-shadow:0 0 0 2px #fff8ea}
 .gc .tg~.ye b{top:27px}
 /* 弱点を突ける札 */
-.hand .gc.ywk{animation:ywk 1.15s ease-in-out infinite}@keyframes ywk{0%,100%{box-shadow:0 0 0 3px #fff27a,0 0 9px 3px #ffd23c}50%{box-shadow:0 0 0 4px #fff,0 0 20px 8px #ffd23c}}
+.hand .gc.ywk{box-shadow:0 0 0 2.5px #ffdf85,0 0 7px 1px #ffd23c77}
 .hand .gc.ywk::before{content:"弱点！";display:block;inset:auto 3px auto auto;top:43px;z-index:5;padding:3px 6px;border-radius:99px;background:#ff5f7f;color:#fff;font:900 10.5px/1 var(--disp);box-shadow:0 0 0 1.5px #fff}
-.hand .gc.ywo{box-shadow:0 0 0 3px #ffe27a,0 0 8px 1px #ffd23c99}
-.en.ywe .nm{animation:ywe .7s ease-in-out infinite}@keyframes ywe{50%{box-shadow:0 0 0 3px #ff5f7f,0 0 14px 4px #ffd23c;transform:scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.hand .gc.ywk{animation:none;box-shadow:0 0 0 4px #fff27a,0 0 16px 6px #ffd23c}.en.ywe .nm{animation:none}}
+.hand .gc.ywo{box-shadow:0 0 0 2px #ffe9ad}
+.en.ywe .nm{box-shadow:0 0 0 3px #ff8fa8}
 
 /* 本物の表紙 */
 .title .hero{background-size:auto 82%!important;background-position:84% 0!important;background-color:#c99fd0!important}
@@ -135,3 +134,10 @@ html,body{background:#232a5c;font-family:"Zen Maru Gothic","Hiragino Maru Gothic
 .yhp{position:absolute;left:7px;right:7px;bottom:3px;height:5px;border-radius:9px;background:#5a3d3a33;overflow:hidden;z-index:2}.yhp i{display:block;height:100%;border-radius:9px;background:#4fbb6d}.yhp .lw{background:#e8506a}.nc:has(.yhp) .nm{padding-bottom:10px}
 .ybx{display:grid;place-items:center;background:#ffffff18;color:#fff9;box-shadow:inset 0 0 0 2.5px #fff6;font-weight:900}.scs{margin-left:10px;font-size:12px;font-weight:700;opacity:.85}
 @media(max-width:350px){.ym .n{font-size:13px}.yms{gap:3px}.ym em{font-size:11px;padding:2px 4px}}
+
+/* 図鑑の番号 */
+.dno{position:absolute;right:0;top:0;z-index:2;padding:3px 7px 3px 8px;border-radius:0 14px 0 10px;background:#fff8eae8;color:#5a3d3a;font:900 11px/1 var(--num)}.nc:has(.lv) .dno{top:auto;bottom:46px;border-radius:10px 0 0 10px}.nc:has(.dno):not(:has(.lv)) .in{bottom:46px}
+.dnb{display:inline-block;margin-right:7px;padding:2px 8px;border-radius:99px;background:#ffe3a6;color:#5a3d3a;font:900 11.5px/1.3 var(--num)}
+/* ワープ */
+.mmn:has([data-a=warp]) button:nth-child(n+3){grid-column:span 2}
+.swp .btn.k{padding-left:16px;text-align:center;min-height:50px}@media(max-width:350px){.mmn button{display:flex;flex-direction:column!important;align-items:center;justify-content:center;gap:0!important;white-space:nowrap}}

@@ -15,6 +15,10 @@ ACT.yso=v=>{const o=S.own[v];if(!o||!o.sh)return;o.so=o.so?0:1;save();sfx('get')
 cardH=(f=>(k,...a)=>{const e=EL[SK[k.s].e];return f(k,...a)+`<span class="ye" style="--e:${e.c}"><b>${e.n}</b></span>`})(cardH);
 const yHit=(k,e)=>e.hp>0&&weakOf(e.el)===SK[k.s].e,yWk=k=>{const s=SK[k.s];if(!B||!(s.p||s.dp)||k.sl||cost(k)>B.en)return'';const t=B.es[B.tg],any=B.es.some(e=>yHit(k,e));return(s.t==='one'?t&&yHit(k,t):any)?' ywk':any?' ywo':''};
 upd=(f=>(...a)=>{const r=f(...a);if(B&&$('.ens')){const k=B.h[B.sel],w=k&&/yw/.test(yWk(k));$$('.en').forEach((n,i)=>n.classList.toggle('ywe',!!w&&!!B.es[i]&&yHit(k,B.es[i])))}return r})(upd);
+/* 図鑑の番号：登場する順。町ごとに、歩いている子 → 番外編の主 → 町の主。まれな旅人は、会えるようになる3つ目の町のあと
+   番号は見せるためだけのもの。保存や絵の名まえに使うのは、もとの番号（SP の id）のまま */
+const DXO=(()=>{const L=[],add=i=>{if(i<YN&&!L.includes(i))L.push(i)};for(let r=0;r<6;r++){[...new Set(STAGES[r].pool)].filter(i=>!BSS.has(i)&&!RARE.includes(i)).sort((a,b)=>a-b).forEach(add);Object.keys(SDL).filter(k=>ND['o'+k].r===r).sort((a,b)=>SDL[a]-SDL[b]).forEach(k=>add(SIDE[k].boss));add(STAGES[r].boss);if(r===2)RARE.forEach(add)}for(let i=0;i<YN;i++)add(i);return L})();
+const dxN=id=>{const n=DXO.indexOf(+id);return n<0?1e3+ +id:n+1},dxS=id=>'No.'+String(dxN(id)).padStart(3,'0'),dxL=()=>DXO.map(i=>SP[i]),dxC=(id,...a)=>nc(id,...a).replace(/<\/button>$/,`<span class="dno">${dxS(id)}</span></button>`);
 /* なでる：よろこんで、ひとこと。その日のはじめは、経験値も少し */
 const YPT=[['えへへ、くすぐったーい！','もっともっと！','キミの手、あったかいね！','ぼうけん、いつ行く？ いま？'],['えへ……。もうちょっとだけ……','な、なでてくれるの……？ うれしい……','ぽかぽかする……。ねむくなっちゃう……','……ずっと、こうしてたいな'],['ふふん、いい手つきね。','とくべつに、なでさせてあげる。','……もうおわり？ べつに、いいけど。','毛なみのみだれは、ゆるさないわよ。……でも、いまはいいわ。']];
 const yHeart=(b,n=7)=>{const r=b.getBoundingClientRect(),q=app.getBoundingClientRect();for(let i=0;i<n;i++)el(`<i class="yht" style="left:${(r.left-q.left)/Z+r.width/Z*(.2+Math.random()*.6)}px;top:${(r.top-q.top)/Z+r.height/Z*(.25+Math.random()*.4)}px;animation-delay:${i*.07}s;--dx:${rnd(60)-30}px">${i%3?'♥':'★'}</i>`,fx,1700)};

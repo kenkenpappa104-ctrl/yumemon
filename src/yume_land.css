@@ -12,3 +12,4 @@
 
 /* 交代をえらぶ */
 .ov.swp{flex-flow:row wrap;align-content:center;gap:0 12px}.swp .mt,.swp .pane{flex:1 0 100%}.swp .pane{padding:8px 16px}.swp .swh>svg{width:52px}.swp .btn{flex:1 1 0;min-width:0;padding-left:66px;padding-right:8px}.swa{width:48px;height:48px;margin-top:-24px}.swt{font-size:14px}
+.ov.wpl .btn{flex:1 1 40%}

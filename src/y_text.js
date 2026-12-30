@@ -30,7 +30,7 @@ exports.P=[
 ['${proSec(id)}<div class="sec">夜話 ${tn(id)}/4</div>','${yEvo(id)}${proSec(id)}<div class="sec">夜話 ${tn(id)}/1</div>'],["${TL.map((l,i)=>{const h=tn(id),op=","${TL.slice(0,1).map((l,i)=>{const h=tn(id),op="],
 ["${i<3?`<br><span style=\"font-size:13px\">つぎの${TN[i+1]}は、Lv${TL[i+1]}で聞けます。</span>`:''}",""],["`${tn(v)}/4話`","`${tn(v)}話`"],
 // 図鑑は、いま作ってある66体
-["${dexN()}/${SP.length}","${dexN()}/${YN}",3],["SP.filter(s=>dxE<0||s.e===dxE)","SP.filter(s=>s.id<YN&&(dxE<0||s.e===dxE))"],["const A=SP.filter(s=>s.e===e);","const A=SP.filter(s=>s.id<YN&&s.e===e);"],
+["${dexN()}/${SP.length}","${dexN()}/${YN}",3],["SP.filter(s=>dxE<0||s.e===dxE).map(s=>nc(s.id,","dxL().filter(s=>dxE<0||s.e===dxE).map(s=>dxC(s.id,"],["<div class=\"pane\"><h2>${kn?s.n:'？？？'}","<div class=\"pane\"><small class=\"dnb\">${dxS(+v)}</small><h2>${kn?s.n:'？？？'}"],["padding:6px 14px;font-size:14px\">${s.d}</p>","padding:6px 14px;font-size:14px\"><small class=\"dnb\">${dxS(id)}</small>${s.d}</p>"],["||SP[b].r-SP[a].r||a-b)","||SP[b].r-SP[a].r||dxN(a)-dxN(b))"],["h=nc(i,own?'':S.dex[i]?'d':'q','dexi')","h=dxC(i,own?'':S.dex[i]?'d':'q','dexi')"],["L.slice().sort((a,b)=>!!S.own[a[0]]-!!S.own[b[0]])","L.slice().sort((a,b)=>!!S.own[a[0]]-!!S.own[b[0]]||dxN(a[0])-dxN(b[0]))"],["const A=SP.filter(s=>s.e===e);","const A=SP.filter(s=>s.id<YN&&s.e===e);"],
 // 掛け声
 ["['紅蓮乱舞','氷華葬送','万雷喝采','天翔烈風','常闇蝕葬']","['もえもえハリケーン','ざぶざぶウェーブ','ビリビリサンダー','わさわさグリーン','すやすやナイト']"],
 ["k===2?'夜を奪還':'勝利'","k===2?'もやが晴れた':'やったね'"],["note(sd?'外伝 踏破':a2>=0?a2>5?'取りもどしたもの':'最後の一行':'夜明け前'","note(sd?'番外編 クリア':'もやが晴れた'"],
