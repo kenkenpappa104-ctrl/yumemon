@@ -52,8 +52,8 @@ html,body{background:#232a5c;font-family:"Zen Maru Gothic","Hiragino Maru Gothic
 .dawn{clip-path:none!important;border-radius:16px;background:#fff8ea!important;color:#5a3d3a!important;box-shadow:0 0 0 2.5px #7a5a58!important}
 .en .nm{border-radius:12px;background:#fff8ea;color:#5a3d3a;clip-path:none;box-shadow:0 0 0 2.5px #7a5a58;font-weight:900}
 .en .it>*{border-radius:12px;clip-path:none}
-.en.boss .art{filter:drop-shadow(0 0 5px #3a1f5c) drop-shadow(0 0 16px #4b2a78) drop-shadow(0 -10px 26px #2e1b4d)}
-.en.boss .art::before{content:"";position:absolute;inset:-6% -14% -2%;z-index:-1;background:radial-gradient(45% 40% at 28% 62%,#3a2360cc,#0000),radial-gradient(42% 46% at 72% 55%,#3a2360cc,#0000),radial-gradient(50% 30% at 50% 92%,#2e1b4ddd,#0000);animation:ymo 5s ease-in-out infinite alternate}@keyframes ymo{to{transform:scale(1.08) translateY(-6px)}}
+.en.boss .art{filter:none}.en.boss .art svg{filter:drop-shadow(0 0 4px #3a1f5c) drop-shadow(0 0 12px #4b2a78aa)}
+.en.boss .art::before{content:"";position:absolute;inset:-4% -16% -4%;z-index:-1;background:radial-gradient(38% 36% at 30% 62%,#3a236088,#0000),radial-gradient(38% 40% at 70% 54%,#3a236088,#0000),radial-gradient(46% 22% at 50% 88%,#2e1b4daa,#0000);animation:ymo 5s ease-in-out infinite alternate}@keyframes ymo{to{transform:scale(1.08) translateY(-6px)}}
 .ult,.eng{text-shadow:none}
 .stg{border-radius:18px;clip-path:none}
 /* 会話 */
