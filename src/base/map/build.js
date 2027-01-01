@@ -7,12 +7,14 @@ const die=t=>{console.error('作れません：'+t);process.exit(1)};
 // [ファイル, 元の文, 新しい文]。元の文は、そのファイルにちょうど1回だけ出ること
 const P=[
 ['c_data.js',"const KEY='midnight-dice-v1'","const KEY='midnight-dice-map-v1'"],   // セーブは必ず別にする
-['f_battle.js',"const mkE=(id,lv,k)=>{","let MPW=[[2.2,1.5],[1.5,1.2],[1.5,1.2],[1.5,1.2],[1.5,1.2],[1.5,1.2]];const mkE=(id,lv,k)=>{const mw=S.run.mp===1&&k<2?MPW[S.run.st]||[1,1]:[1,1];"],['f_battle.js',"*EH[k]*bm[0]*dp","*EH[k]*bm[0]*dp*mw[0]"],['f_battle.js',"*EA[k]*bm[1]*dp","*EA[k]*bm[1]*dp*mw[1]"],   // 地図のたたかい：一戦だけなので、少ししぶとく
+['f_battle.js',"const mkE=(id,lv,k)=>{","let MPW=[[2.2,1.5],[1.5,1.2],[1.5,1.2],[1.5,1.2],[1.5,1.2],[1.5,1.2]];const mkE=(id,lv,k)=>{const mw=(S.run.mp===1&&k<2?MPW[S.run.st]||[1,1]:[1,1]).map((v,q)=>v*tyM(q?TYA:TYH,id,k));"],['f_battle.js',"*EH[k]*bm[0]*dp","*EH[k]*bm[0]*dp*mw[0]"],['f_battle.js',"*EA[k]*bm[1]*dp","*EA[k]*bm[1]*dp*mw[1]"],   // 地図のたたかい：一戦だけなので、少ししぶとく
 ['e_board.js',"s:STAGES[r.st].n}]);if(v===1&&ab)","s:STAGES[r.st].n},bs&&!ab&&!sd&&yBs?{t:'主のところから、もう一度',s:`お宝はそのまま。HPは満タン${r.cap&&r.cap<CAP?`・Lvの上限が${r.cap+1}に`:''}`,c:'k'}:null]);if(v===2){S.run=hpOn(JSON.parse(yBs));S.run.hs={};S.run.pend=1;if(S.run.cap){S.run.cap++;S.run.dn={};S.run.ef=0}yRe=1;save();await ACT.resume();return false}if(v===1&&ab)"],   // 町の主はつよいので、負けても盤からやり直さなくてよい
 ['e_board.js',"const cp=!rank&&isNew(st)?STAGES[st].lv:0","const cp=!rank&&isNew(st)?nCap(st):0"],   // 主に負けるたび、そろえるLvの上限が1つ上がる（育てたぶんが効く）
 ['e_board.js',"const bs=r.ns[r.pos].t==='boss',low","const bs=r.ns[r.pos].t==='boss';if(bs&&!ab&&!sd&&r.cap)S.bl={...S.bl,[r.st]:((S.bl||{})[r.st]||0)+1},save();const low"],
 ['f_battle.js',"async function fight(k,qs,wf){const r=S.run,","let yBs=null,yRe=0;const nCap=st=>Math.min(CAP,STAGES[st].lv+((S.bl||{})[st]||0));async function fight(k,qs,wf){if(k===2)yBs=S.run.mp?null:JSON.stringify(S.run);const r=S.run,"],
 ['f_battle.js',"if(k===2){await scene(preB(r)","if(k===2){if(yRe)yRe=0;else await scene(preB(r)"],
+['f_battle.js',"pick(P.filter(i=>SP[i].r>1))]","tyPk(P,1,1)[0]]"],['f_battle.js',"ids=shuf([...new Set(P)]).slice(0,n)}","ids=shuf(tyPk(P,n))}"],   // 出てくる子の強さのばらつき（m_trait.js の TYS）
+['f_battle.js',"const x=Math.round((k===2?46","const tx=k<2?B.es.reduce((a,e)=>a+TYX[Math.max(0,ty(e.id))],0)/n:1,x=Math.round(tx*(k===2?46"],['f_battle.js',"g=Math.round((k===2?90","g=Math.round(tx*(k===2?90"],
 ['c_data.js',"const fresh=","let fresh="],['c_data.js',"const norm=","let norm="],
 ['c_data.js',"'MD1.'+btoa","'MDM1.'+btoa"],['c_data.js',"/^MD1\\./","/^MDM1\\./"],
 ['c_data.js',"return o&&r&&r.cap?","return o&&r&&r.fix?{...o,lv:r.fix}:o&&r&&r.cap?"],   // 外伝：Lvを固定

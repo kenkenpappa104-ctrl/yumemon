@@ -17,7 +17,7 @@ exports.P=[
 // 休んだあとのひとこと・掛け声の帯（y_plus.js）
 ["toast('よく眠った。HPが全快した')","yNight()"],["let locked=0;const cutin=","let locked=0;let cutin="],
 // おたのしみ（y_plus.js）：ゆめいろ・連れ歩き
-["const art=","let art="],["const sfx=","let sfx="],["S.mp.w.push({id:pick(T.length?T:L),at})","S.mp.w.push({id:pick(T.length?T:L),at,...ySh()})"],["const t=rc?'':gain(id,lv);save();sfx('win')","const t=yGot(w,rc?'':gain(id,lv));save();sfx('win')"],
+["const art=","let art="],["const sfx=","let sfx="],["S.mp.w.push({id:tyPk(T.length?T:L)[0],at})","S.mp.w.push({id:tyPk(T.length?T:L)[0],at,...ySh()})"],["const t=rc?'':gain(id,lv+Math.max(0,TYL[ty(id)]||0));save();sfx('win')","const t=yGot(w,rc?'':gain(id,lv+Math.max(0,TYL[ty(id)]||0)));save();sfx('win')"],
 ["<image href=\"${PIC[pk(w.id)]}\" x=\"-38\" y=\"-70\" width=\"76\" height=\"76\"/>","<image href=\"${PIC[pk(w.id)]}\" x=\"-38\" y=\"-70\" width=\"76\" height=\"76\" ${w.sh?`style=\"filter:${yFil(w.id)}\"`:''}/>${w.sh?`<g transform=\"translate(-38 -72) scale(.076)\">${yStar}</g>`:''}"],
 ["<g id=\"mpw\">","${yFolH()}<g id=\"mpw\">"],["px,${n.y-4}px)${now?';transition:none':''}`);const pw=","px,${n.y-4}px)${now?';transition:none':''}`);yFol(n,now);const pw="],
 ["stroke=\"#0d0b10\" stroke-opacity=\".75\" stroke-width=\"16\"/>","stroke=\"#7a5a58\" stroke-width=\"18\" stroke-linecap=\"round\"/>"],["stroke=\"#a8a294\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"9 9\"/>","stroke=\"#fff3d6\" stroke-width=\"11\" stroke-linecap=\"round\"/>"],
@@ -31,7 +31,7 @@ exports.P=[
 ["ND['o'+k].r<=S.clear)","ND['o'+k].r<=CL())"],["「${STAGES[i-1].n}」を踏破すると晴れる","${S.clear>CL()?'つづきは、準備中です':`「${STAGES[i-1].n}」をクリアすると晴れる`}"],
 ["toast(c<END?`霧が晴れて、<b>${MR[c].n}</b>への道が開いた`:'地図の霧が、すべて晴れた')","toast(c<=YMAX?`もやが晴れて、<b>${MR[c].n}</b>への道が開いた`:'この町のもやが、ぜんぶ晴れた！')"],
 // 姿と名まえ：敵はLvに合う段階、主は2段階めより上
-['<span class="art">${art(e.id)}</span><span class="nm">${SP[e.id].n}','<span class="art">${artE(e)}</span><span class="nm">${nmE(e)}'],
+['<span class="art">${art(e.id)}</span><span class="nm">${SP[e.id].n}','<span class="art">${artE(e)}</span><span class="nm ${B.k<2?`ty${ty(e.id)}`:``}">${nmE(e)}'],
 ["for(const q of u)if(q.a<8&&q.b>=8)await cutin(q.id,'覚醒！');","await evoFlush();"],["${u.a<8&&u.b>=8?'・覚醒！':''}",""],
 ["m.pend=0;if(!re&&n.t!=='inn')wWalk();busy=false;","m.pend=0;await evoFlush();if(!re&&n.t!=='inn')wWalk();busy=false;"],
 ["save();ACT.noct(v);sfx('get');flash();toast(u.nw?","save();ACT.noct(v);sfx('get');flash();evoFlush().then(n=>n&&ACT.noct(v));toast(u.nw?"],

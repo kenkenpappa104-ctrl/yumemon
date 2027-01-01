@@ -67,5 +67,17 @@ const ksE=()=>{let h=0;for(const i of tmA()){const a=ks(i,'nap'),b=ks(i,'aid');i
 /* 画面 */
 const kzB=id=>isB(id)?'<span class="kzb">ボス</span>':'',kzL=id=>`${kzB(id)}<span class="kzn">${kzN(id)}</span>`;
 const kzT=id=>{const[h,a,d]=kz(id),m=(h+a+d)/3,L=[[h-m,'たいりょく型'],[a-m,'こうげき型'],[d-m,'まもり型']].sort((x,y)=>y[0]-x[0]);return L[0][0]<5?'バランス型':L[0][1]};
-const kzSec=(id,own=1)=>{const z=kz(id);return `<div class="sec">個性</div><div class="kzp"><p>${kzB(id)}<b>${kzN(id)}</b>　${kzT(id)}<br>${kzD(id)}</p>${['HP','こうげき','まもり'].map((t,q)=>`<div><small>${t}</small><span class="bar"><i class="k${q}" style="width:${Math.max(6,Math.min(100,(z[q]-68)/72*100))}%"></i></span></div>`).join('')}</div>`};
+const kzSec=(id,own=1)=>{const z=kz(id);return `<div class="sec">個性</div><div class="kzp"><p>${kzB(id)}${tyB(id)}<b>${kzN(id)}</b>　${kzT(id)}<br>${kzD(id)}</p>${['HP','こうげき','まもり'].map((t,q)=>`<div><small>${t}</small><span class="bar"><i class="k${q}" style="width:${Math.max(6,Math.min(100,(z[q]-68)/72*100))}%"></i></span></div>`).join('')}</div>`};
 ACT.ymi=v=>{if(!B)return;toast(`<b>${disp(+v)}</b>　${kzN(v)}<br><span style="font-size:13px">${kzD(v)}</span>`)};
+/* 子ごとの強さ（遊ぶ人の依頼：町に出てくる子の強さに、ばらつきを）。0よわい 1ふつう 2つよい 3とてもつよい。ボスは別（-1）。
+   どの町にも4段がそろうように割りふる。効く所：
+   - 敵として出たときのHP・こうげき（TYH・TYA。つよい子のマスでは、その平方根だけ） - 経験値とコイン（TYX） - 出やすさ（TYW）
+   - さそうときの「この子の強さ」（TYP） - 仲間になるときのLv（TYL） - 仲間にしたあとの HP・こうげき・まもり（TYK、KZ に足す）。よわい子は経験値が1.3倍で、育てやすい */
+const TYS=[[42,35,12,46,1,13,26,14,25,27],,[16,24,31,23,47,36,2,29,48,33,37],[28,5,40,6,32,44,34,38,45,49]],TYN=['よわい','ふつう','つよい','とてもつよい'];
+const TYH=[.78,1,1.22,1.5],TYA=[.85,1,1.1,1.22],TYX=[.85,1,1.25,1.6],TYW=[4,4,2,1],TYP=[-3,0,3,6],TYL=[0,0,1,2],TYK=[-4,0,4,8];
+const ty=id=>isB(id)?-1:Math.max(1,TYS[3].includes(id)?3:TYS[2].includes(id)?2:TYS[0].includes(id)?0:1)*(TYS[0].includes(id)?0:1);
+for(const i in KZ){const t=ty(+i);if(t>=0)for(let q=0;q<3;q++)KZ[i][q]+=TYK[t]}
+const tyB=id=>{const t=ty(id);return t<0?'':`<span class="tyb t${t}">${TYN[t]}</span>`},tyM=(L,id,k)=>{const t=ty(id),m=t<0||k>1?1:L[t];return k===1?Math.sqrt(m):m};
+// 出やすさの重みで n 体えらぶ。つよい子（2・3）は、1回に1体まで。st=1 なら、つよい子だけから
+const tyPk=(P,n=1,st=0)=>{let A=[...new Set(P)];if(st){const q=A.filter(i=>ty(i)>1);if(q.length)A=q}const o=[];while(o.length<n&&A.length){const w=A.map(i=>TYW[Math.max(0,ty(i))]);let r=Math.random()*w.reduce((a,b)=>a+b,0),j=0;while(j<A.length-1&&(r-=w[j])>=0)j++;const id=A[j];o.push(id);A=A.filter(i=>i!==id&&!(ty(id)>1&&ty(i)>1))}return o};
+addXP=(f=>(id,x)=>f(id,ty(+id)===0?Math.round(x*1.3):x))(addXP);
