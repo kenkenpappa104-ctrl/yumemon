@@ -2,7 +2,7 @@
    ゆめいろ（色ちがい）S.own[id].sh=1、.so=1で元の色にもどして見せる／なでる .pd=なでた日／連れ歩き／町のごほうび S.yr[地域]=もらった段階／モコロのおくりもの S.yd=日・S.yn=回数 */
 const yDay=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 /* ゆめいろ：絵はそのまま、画面で色を変える。YHU は、きれいに見える色を選んだもの（ない番号は、番号から決める） */
-const YHU={3:290,44:250,33:215,21:290,45:325,34:180,62:240,54:290,50:290,43:290,10:290,14:290,18:60,25:290,29:165,32:200,41:200,2:200,6:120,22:120,23:200,26:240,40:200,47:60,1:200,5:165,9:240,13:240,17:290,20:200,0:165,4:120,7:290,51:325,52:200,8:300,11:190,12:120,16:75,24:290,28:290,31:290,35:165,39:290,42:215,46:90},yHue=id=>YHU[id]||[165,75,215,120,290][id%5],YFX={49:'brightness(1.75) hue-rotate(50deg) saturate(1.9)',38:'hue-rotate(115deg) saturate(2.8)',48:'sepia(.8) hue-rotate(-6deg) saturate(2.6)',53:'sepia(.6) hue-rotate(80deg) saturate(2)',36:'sepia(.55) hue-rotate(290deg) saturate(1.9)'},yFil=id=>YFX[id]||`sepia(.2) hue-rotate(${yHue(id)}deg) saturate(1.45)`;
+const YHU={63:140,65:180,56:290,3:290,44:250,33:215,21:290,45:325,34:180,62:240,54:290,50:290,43:290,10:290,14:290,18:60,25:290,29:165,32:200,41:200,2:200,6:120,22:120,23:200,26:240,40:200,47:60,1:200,5:165,9:240,13:240,17:290,20:200,0:165,4:120,7:290,51:325,52:200,8:300,11:190,12:120,16:75,24:290,28:290,31:290,35:165,39:290,42:215,46:90},yHue=id=>YHU[id]||[165,75,215,120,290][id%5],YFX={60:'brightness(1.45) hue-rotate(130deg) saturate(1.5)',49:'brightness(1.75) hue-rotate(50deg) saturate(1.9)',38:'hue-rotate(115deg) saturate(2.8)',48:'sepia(.8) hue-rotate(-6deg) saturate(2.6)',53:'sepia(.6) hue-rotate(80deg) saturate(2)',36:'sepia(.55) hue-rotate(290deg) saturate(1.9)'},yFil=id=>YFX[id]||`sepia(.2) hue-rotate(${yHue(id)}deg) saturate(1.45)`;
 let SHW=-1; // いま会っている、ゆめいろの子
 const yOn=id=>SHW===id||!!(S.own[id]&&S.own[id].sh&&!S.own[id].so),yStar=`<g fill="#fff6b8" stroke="#e8a93a" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${[[130,170,1],[860,120,.7],[900,560,.9]].map(([x,y,s])=>`<path class="ysp" transform="translate(${x} ${y}) scale(${s})" d="M0-70Q8-8 70 0 8 8 0 70-8 8-70 0-8-8 0-70z"/>`).join('')}</g>`;
 const yPic=(id,h)=>h.replace('<image ',`<image style="filter:${yFil(id)}" `).replace('</svg>',yStar+'</svg>');
@@ -95,5 +95,5 @@ const YQU=[['inn','宿でひとやすみする',2,80],['box','地図で宝箱を
 /* 仲間の画面に、パーティの強さ */
 ACT.team=(f=>v=>{f(v);const p=[...$$('.body .pane')].find(e=>/リーダー/.test(e.textContent));if(p)p.insertAdjacentHTML('beforeend',`<br>パーティの強さ <b>${pwP()}</b><small>（Lv・共鳴・きずなパワー。仲間にさそうときに効く）</small>`)})(ACT.team);
 /* 町の主が本気になったときの、ひとこと */
-const YBV={11:'「やだやだ！ まだ、あそぶんだもん！」',7:'「波を、とめておけば……だれも、帰らなくてすむのです！」',3:'「『ごちそうさま』なんて、言わせないぞ！ ぷんぷん！」',19:'「お月さまは、わたさない。ひとりの夜は、もう、いやなんだ！」'};
+const YBV={56:'「しーっ！ しーっ！ ……おねがい、しずかにして！」',60:'「まだまだ、みつからないよ！ こっち、こっち！」',65:'「まだ、歌いたりない！ もっと、もっと、もえるんだ！」',63:'「おちないで……！ つぎになんて、ならないで！」',11:'「やだやだ！ まだ、あそぶんだもん！」',7:'「波を、とめておけば……だれも、帰らなくてすむのです！」',3:'「『ごちそうさま』なんて、言わせないぞ！ ぷんぷん！」',19:'「お月さまは、わたさない。ひとりの夜は、もう、いやなんだ！」'};
 phase=(f=>async()=>{const e=B&&B.k===2&&B.es[0],h=e&&e.ph;await f();if(e&&!h&&e.ph&&YBV[e.id]){await sleep(900);toast(YBV[e.id]);sfx('all')}})(phase);
