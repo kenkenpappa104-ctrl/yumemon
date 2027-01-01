@@ -7,7 +7,7 @@ const die=t=>{console.error('作れません：'+t);process.exit(1)};
 // [ファイル, 元の文, 新しい文]。元の文は、そのファイルにちょうど1回だけ出ること
 const P=[
 ['c_data.js',"const KEY='midnight-dice-v1'","const KEY='midnight-dice-map-v1'"],   // セーブは必ず別にする
-['f_battle.js',"const mkE=(id,lv,k)=>{","let MPW=[[2.2,1.5],[3.3,2],[4.8,2.6],[4.8,2.6],[4.8,2.6],[4.8,2.6]];const mkE=(id,lv,k)=>{const mw=S.run.mp===1&&k<2?MPW[S.run.st]||[1,1]:[1,1];"],['f_battle.js',"*EH[k]*bm[0]*dp","*EH[k]*bm[0]*dp*mw[0]"],['f_battle.js',"*EA[k]*bm[1]*dp","*EA[k]*bm[1]*dp*mw[1]"],   // 地図のたたかい：一戦だけなので、少ししぶとく
+['f_battle.js',"const mkE=(id,lv,k)=>{","let MPW=[[2.2,1.5],[1.5,1.2],[1.5,1.2],[1.5,1.2],[1.5,1.2],[1.5,1.2]];const mkE=(id,lv,k)=>{const mw=S.run.mp===1&&k<2?MPW[S.run.st]||[1,1]:[1,1];"],['f_battle.js',"*EH[k]*bm[0]*dp","*EH[k]*bm[0]*dp*mw[0]"],['f_battle.js',"*EA[k]*bm[1]*dp","*EA[k]*bm[1]*dp*mw[1]"],   // 地図のたたかい：一戦だけなので、少ししぶとく
 ['c_data.js',"const fresh=","let fresh="],['c_data.js',"const norm=","let norm="],
 ['c_data.js',"'MD1.'+btoa","'MDM1.'+btoa"],['c_data.js',"/^MD1\\./","/^MDM1\\./"],
 ['c_data.js',"return o&&r&&r.cap?","return o&&r&&r.fix?{...o,lv:r.fix}:o&&r&&r.cap?"],   // 外伝：Lvを固定
