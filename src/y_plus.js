@@ -82,9 +82,11 @@ const YNT=[['よくねた〜！ きょうは、どこまで行く？','{b}、ね
 ['こわいゆめ、見なかった……。よかった……。','{b}が、ずっと、となりにいてくれたの……。','あの……おやすみって言えて、うれしかった……。','もうちょっとだけ……ねむっても、いい……？','{b}のいびき、ちょっと、おもしろかった……。'],
 ['ふふん。ねがおも、かんぺきだったでしょう？','{b}ったら、ワタシのまくらを取ったのよ。……ゆるすけれど。','これで、元気いっぱい。さあ、ついてきて。','べつに、{b}がいるから、よくねむれたわけじゃないわ。','あさごはんは、とくべつなのをおねがいね。']];
 const yIc=i=>`<i style="background-image:url(${PIC[pk(i)]})${yOn(i)?';filter:'+yFil(i):''}"></i>`;
-const yNight=()=>{const T=S.party.filter(i=>i>=0&&S.own[i]),a=pick(T),o=T.filter(i=>i!==a),L=YNT[SP[a].per]||YNT[0],t=pick(o.length?L:L.filter(x=>!x.includes('{b}'))).replace('{b}',o.length?disp(pick(o)):'');
+const yNight=()=>{inc('inn');const T=S.party.filter(i=>i>=0&&S.own[i]),a=pick(T),o=T.filter(i=>i!==a),L=YNT[SP[a].per]||YNT[0],t=pick(o.length?L:L.filter(x=>!x.includes('{b}'))).replace('{b}',o.length?disp(pick(o)):'');
  $$('.toast',fx).forEach(n=>n.remove());sfx('heal');el(`<div class="toast ynt">${yIc(a)}<span><small>${disp(a)}</small>「${t}」<em>HPが全快した</em></span></div>`,fx,2900)};
 /* 掛け声の帯：長いことばは、はみ出さない大きさに */
 cutin=(f=>(id,t)=>{const p=f(id,t),b=$$('.cut b',fx).pop();if(b){const w=app.clientWidth*(id>=0?.6:.84);b.style.whiteSpace='nowrap';if(b.scrollWidth>w)b.style.fontSize=Math.max(18,Math.floor(37*w/b.scrollWidth))+'px'}return p})(cutin);
 /* 表紙：いまのすすみぐあい */
 title=(f=>()=>{f();if(!S.intro)return;const c=$('.scr'),g=$('.go',c);if(!g)return;const T=S.party.filter(i=>i>=0&&S.own[i]);g.textContent='つづきから';g.insertAdjacentHTML('beforebegin',`<div class="yct">${T.map(yIc).join('')}<span><b>${MR[ND[S.mp.pos].r].n}</b>Lv${Math.round(avgLv())}・仲間 ${Object.keys(S.own).filter(i=>i<YN).length}体・晴らしたもや ${Math.min(S.clear,YMAX+1)}</span></div>`)})(title);
+/* お願いを3つ足す（番号は保存に使うので、うしろに足すだけ。数えるのは inc） */
+const YQU=[['inn','宿でひとやすみする',2,80],['box','地図で宝箱を見つける',3,110],['evo','だれかを進化させる',1,220]];QU.push(...YQU);

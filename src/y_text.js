@@ -10,6 +10,8 @@ exports.P=[
 ["<b>育成</b>：Lv8で覚醒。Lv6","<b>育成</b>：Lv20とLv40で進化。Lv6"],
 // 札の属性のしるしと、弱点の札の光（y_plus.js の yWk）
 ["const cardH=","let cardH="],["(jd_(k)?' jd':'')+(k.cl","(jd_(k)?' jd':'')+yWk(k)+yKz(k)+(k.cl"],
+// 足したお願いを数える
+["if(n.t==='coin')await note('宝箱'","if(n.t==='coin')inc('box'),await note('宝箱'"],
 // 休んだあとのひとこと・掛け声の帯（y_plus.js）
 ["toast('よく眠った。HPが全快した')","yNight()"],["let locked=0;const cutin=","let locked=0;let cutin="],
 // おたのしみ（y_plus.js）：ゆめいろ・連れ歩き

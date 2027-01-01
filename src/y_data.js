@@ -12,7 +12,7 @@ disp=id=>SP[id].n;
 const eSt=e=>Math.max(stL(e.lv),e.k===2?1:0),artE=e=>pic(pkS(e.id,eSt(e)),''),nmE=e=>ynm(e.id,eSt(e));
 // 進化の場面。見せた数を返す
 let evB=0;
-const evoFlush=async()=>{if(evB)return 0;evB=1;let c=0;try{for(const id of Object.keys(S.own).map(Number)){const o=S.own[id];if(id>=YN)continue;const a=ySt(id),b=stL(o.lv);if(b<=a)continue;c++;$$('.toast',fx).forEach(n=>n.remove());const A=pkS(id,a),Z=pkS(id,b),n0=ynm(id,a);
+const evoFlush=async()=>{if(evB)return 0;evB=1;let c=0;try{for(const id of Object.keys(S.own).map(Number)){const o=S.own[id];if(id>=YN)continue;const a=ySt(id),b=stL(o.lv);if(b<=a)continue;c++;inc('evo');$$('.toast',fx).forEach(n=>n.remove());const A=pkS(id,a),Z=pkS(id,b),n0=ynm(id,a);
  modal.innerHTML=`<div class="ov evo"><div class="evt">……おや？　${n0}のようすが……</div><div class="evs"><div class="ev0">${pic(A,'')}</div><div class="ev1">${pic(Z,'')}</div></div></div>`;modal.classList.add('on');sfx('all');await picWait(modal);$$('.toast',fx).forEach(n=>n.remove());await new Promise(r=>setTimeout(r,S.spd>1?1900:3000));o.ev=b;save();flash();sfx('win');
  await ask(`<div class="mt">${rs('進化！')}</div><div class="mart evz">${pic(Z,'')}</div><div class="pane"><b>${n0}</b>は、<b style="font-size:20px">${ynm(id,b)}</b>に進化した！<br><span style="font-size:14px">${A===Z?'（進化した姿の絵は、いま準備中だよ）':YEV[id][b+2]+'。'}</span></div>`,[{t:'おめでとう！',c:'r'}])}}finally{evB=0}return c};
 // ノクトの画面に出す、進化の道すじ
