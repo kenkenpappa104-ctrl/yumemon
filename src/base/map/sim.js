@@ -15,7 +15,7 @@ const main=`(async()=>{const NBN=${process.env.BN??3},V=${JSON.stringify({CH:+pr
  for(const k of V.KS){MT[0]=MT[1]=0;let w=0,tn=0,sw=0;for(let q=0;q<V.N;q++){S=fresh();S.intro=1;const r=REG_(k),lv=(V.KIND==='side'?SIDE[k].lv:STAGES[r].lv)+V.DL,sd=V.KIND==='side',P=[...new Set([...STAGES.slice(0,r+1).flatMap(s=>s.pool).filter(i=>!BSS.has(i)),...(sd?[...SIDE[k].p3,...STAGES.slice(0,r).map(s=>s.boss)]:[])])];S.own={};
   // 3体の属性は別々にし、推奨画面が知らせる「弱点を突ける仲間」を1体入れる
   const bs=V.KIND==='side'?SIDE[k].boss:STAGES[r].boss,we=weakOf(SP[bs].e),T=[],pk_=f=>{const c=P.filter(i=>!T.includes(i)&&f(i));if(c.length)T.push(pick(c))};pk_(i=>SP[i].e===we);while(T.length<3+NBN)pk_(i=>!(sd&&(SP[i].e===we||(S.own[i]=N(lv),sdWk(k,i))))&&(!T.some(j=>SP[j].e===SP[i].e)||rnd(4)===0));S.own={};{const F=shuf(T.slice(0,3)),R=T.slice(3);T.length=0;T.push(...F,...R)}
-  for(const i of T){S.own[i]=N(lv);S.own[i].plus=Math.min(5,r>1?1:0);if(lv>=6)S.talk[i]=1}S.party=T.slice(0,3);S.bn=T.slice(3);S.clear=r;if(V.DL>0)S.bl={[r]:V.DL};S.mp.pos=V.KIND==='side'?'o'+k:'i'+r;if(ND[S.mp.pos].r!==r)throw Error('いる町がちがう');const b0=M.bT||0,c0=SWN;let ok;
+  for(const i of T){S.own[i]=N(lv);S.own[i].plus=Math.min(5,r>1?1:0);if(lv>=6)S.talk[i]=1}S.party=T.slice(0,3);S.bn=T.slice(3);S.clear=r;if(V.DL>0)S.bl={[r]:V.DL};S.mp.pos=V.KIND==='side'?'o'+k:Object.keys(ND).find(q=>ND[q].r===r&&ND[q].t!=='side');if(ND[S.mp.pos].r!==r)throw Error('いる町がちがう');const b0=M.bT||0,c0=SWN;let ok;
   if(V.KIND==='side'){await mDuel(k);ok=!!S.sd[k]}
   else if(V.KIND==='map'){const t0=M.bturn;ok=await mFight(V.EK);MT[0]+=M.bturn-t0;MT[1]+=S.mp.hf}
   else{const c=S.clear;await night(r);ok=S.clear>c}

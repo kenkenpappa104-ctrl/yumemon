@@ -2,7 +2,7 @@
    ゆめいろ（色ちがい）S.own[id].sh=1、.so=1で元の色にもどして見せる／なでる .pd=なでた日／連れ歩き／町のごほうび S.yr[地域]=もらった段階／モコロのおくりもの S.yd=日・S.yn=回数 */
 const yDay=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 /* ゆめいろ：絵はそのまま、画面で色を変える。YHU は、きれいに見える色を選んだもの（ない番号は、番号から決める） */
-const YHU={62:240,54:290,50:290,43:290,10:290,14:290,18:60,25:290,29:165,32:200,41:200,2:200,6:120,22:120,23:200,26:240,40:200,47:60,1:200,5:165,9:240,13:240,17:290,20:200,0:165,4:120,7:290,51:325,52:200,8:300,11:190,12:120,16:75,24:290,28:290,31:290,35:165,39:290,42:215,46:90},yHue=id=>YHU[id]||[165,75,215,120,290][id%5],YFX={48:'sepia(.8) hue-rotate(-6deg) saturate(2.6)',53:'sepia(.6) hue-rotate(80deg) saturate(2)',36:'sepia(.55) hue-rotate(290deg) saturate(1.9)'},yFil=id=>YFX[id]||`sepia(.2) hue-rotate(${yHue(id)}deg) saturate(1.45)`;
+const YHU={3:290,62:240,54:290,50:290,43:290,10:290,14:290,18:60,25:290,29:165,32:200,41:200,2:200,6:120,22:120,23:200,26:240,40:200,47:60,1:200,5:165,9:240,13:240,17:290,20:200,0:165,4:120,7:290,51:325,52:200,8:300,11:190,12:120,16:75,24:290,28:290,31:290,35:165,39:290,42:215,46:90},yHue=id=>YHU[id]||[165,75,215,120,290][id%5],YFX={48:'sepia(.8) hue-rotate(-6deg) saturate(2.6)',53:'sepia(.6) hue-rotate(80deg) saturate(2)',36:'sepia(.55) hue-rotate(290deg) saturate(1.9)'},yFil=id=>YFX[id]||`sepia(.2) hue-rotate(${yHue(id)}deg) saturate(1.45)`;
 let SHW=-1; // いま会っている、ゆめいろの子
 const yOn=id=>SHW===id||!!(S.own[id]&&S.own[id].sh&&!S.own[id].so),yStar=`<g fill="#fff6b8" stroke="#e8a93a" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${[[130,170,1],[860,120,.7],[900,560,.9]].map(([x,y,s])=>`<path class="ysp" transform="translate(${x} ${y}) scale(${s})" d="M0-70Q8-8 70 0 8 8 0 70-8 8-70 0-8-8 0-70z"/>`).join('')}</g>`;
 const yPic=(id,h)=>h.replace('<image ',`<image style="filter:${yFil(id)}" `).replace('</svg>',yStar+'</svg>');
@@ -18,6 +18,8 @@ upd=(f=>(...a)=>{const r=f(...a);if(B&&$('.ens')){const k=B.h[B.sel],w=k&&/yw/.t
 /* 図鑑の番号：登場する順。町ごとに、歩いている子 → 番外編の主 → 町の主。まれな旅人は、会えるようになる3つ目の町のあと
    番号は見せるためだけのもの。保存や絵の名まえに使うのは、もとの番号（SP の id）のまま */
 const DXO=(()=>{const L=[],add=i=>{if(i<YN&&!L.includes(i))L.push(i)};for(let r=0;r<6;r++){[...new Set(STAGES[r].pool)].filter(i=>!BSS.has(i)&&!RARE.includes(i)).sort((a,b)=>a-b).forEach(add);Object.keys(SDL).filter(k=>ND['o'+k].r===r).sort((a,b)=>SDL[a]-SDL[b]).forEach(k=>add(SIDE[k].boss));add(STAGES[r].boss);if(r===2)RARE.forEach(add)}for(let i=0;i<YN;i++)add(i);return L})();
+// お話（YSD）がまだない番外編は、とびらを隠す（図鑑の番号を決めたあとに、地域を9にするだけ）。お話を足せば、ひらく
+const sdYet=k=>!YSD[k];for(const k in SDL)if(sdYet(k))ND['o'+k].r=9;
 const dxN=id=>{const n=DXO.indexOf(+id);return n<0?1e3+ +id:n+1},dxS=id=>'No.'+String(dxN(id)).padStart(3,'0'),dxL=()=>DXO.map(i=>SP[i]),dxC=(id,...a)=>nc(id,...a).replace(/<\/button>$/,`<span class="dno">${dxS(id)}</span></button>`);
 /* なでる：よろこんで、ひとこと。その日のはじめは、経験値も少し */
 const YPT=[['えへへ、くすぐったーい！','もっともっと！','キミの手、あったかいね！','ぼうけん、いつ行く？ いま？'],['えへ……。もうちょっとだけ……','な、なでてくれるの……？ うれしい……','ぽかぽかする……。ねむくなっちゃう……','……ずっと、こうしてたいな'],['ふふん、いい手つきね。','とくべつに、なでさせてあげる。','……もうおわり？ べつに、いいけど。','毛なみのみだれは、ゆるさないわよ。……でも、いまはいいわ。']];
@@ -93,5 +95,5 @@ const YQU=[['inn','宿でひとやすみする',2,80],['box','地図で宝箱を
 /* 仲間の画面に、パーティの強さ */
 ACT.team=(f=>v=>{f(v);const p=[...$$('.body .pane')].find(e=>/リーダー/.test(e.textContent));if(p)p.insertAdjacentHTML('beforeend',`<br>パーティの強さ <b>${pwP()}</b><small>（Lv・共鳴・きずなパワー。仲間にさそうときに効く）</small>`)})(ACT.team);
 /* 町の主が本気になったときの、ひとこと */
-const YBV={11:'「やだやだ！ まだ、あそぶんだもん！」',7:'「波を、とめておけば……だれも、帰らなくてすむのです！」',19:'「お月さまは、わたさない。ひとりの夜は、もう、いやなんだ！」'};
+const YBV={11:'「やだやだ！ まだ、あそぶんだもん！」',7:'「波を、とめておけば……だれも、帰らなくてすむのです！」',3:'「『ごちそうさま』なんて、言わせないぞ！ ぷんぷん！」',19:'「お月さまは、わたさない。ひとりの夜は、もう、いやなんだ！」'};
 phase=(f=>async()=>{const e=B&&B.k===2&&B.es[0],h=e&&e.ph;await f();if(e&&!h&&e.ph&&YBV[e.id]){await sleep(900);toast(YBV[e.id]);sfx('all')}})(phase);
