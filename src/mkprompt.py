@@ -1,5 +1,5 @@
 # いま足りない絵の指示文を、そのままコピーできる形にまとめる：python3 src/mkprompt.py
-# docs/ の「絵の指示文」1・3・4・5 と art/ を見て、まだない絵だけを docs/いま必要な絵.txt と docs/prompts.html に書く。絵を足したら流しなおす
+# docs/ の「絵の指示文」1・3・4・5・6 と art/ を見て、まだない絵だけを docs/いま必要な絵.txt と docs/prompts.html に書く。絵を足したら流しなおす
 import html, json, os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 D = os.path.join(R, 'docs')
@@ -62,6 +62,17 @@ for h, b in t5:
         OUT.append([G5[0 if m[2] == 'bg_3' else 4], f'背景　{m[1]}', '縦長 9:16', 'ながれ星の丘など、できている町の背景' if m[2] == 'bg_3' else 'まけない道場など、できている番外編の背景', cb + '\n\n' + b])
 monsters([[h, b] for h, b in t3 if h.startswith('共通（モンスター')] + t5, lambda m: G5[0 if m[2] == '3' else 1 if m[2] in ('34', '38', '45', '49') else 3 if int(m[2]) >= 50 else 2], lambda m: 'ポカニャなど、3段階を並べた1枚')
 OUT[n0:] = sorted(OUT[n0:], key=lambda o: G5.index(o[0]))
+
+# 5つ目の町：わたぐも遊園地
+t6 = items('絵の指示文6（わたぐも遊園地）.txt')
+G6 = ['5つ目の町「わたぐも遊園地」：先にほしい2枚', '5つ目の町：道中の子', '5つ目の町：番外編の主', '5つ目の町：番外編の背景']
+n0 = len(OUT)
+for h, b in t6:
+    m = re.match(r'(\S+)（(bg_\w+)）$', h)
+    if m and m[2] not in HAVE:
+        OUT.append([G6[0 if m[2] == 'bg_4' else 3], f'背景　{m[1]}', '縦長 9:16', 'おかし火山など、できている町の背景' if m[2] == 'bg_4' else '音のない音楽堂など、できている番外編の背景', cb + '\n\n' + b])
+monsters([[h, b] for h, b in t3 if h.startswith('共通（モンスター')] + t6, lambda m: G6[0 if m[2] == '15' else 2 if int(m[2]) >= 50 else 1], lambda m: 'ポカニャなど、3段階を並べた1枚')
+OUT[n0:] = sorted(OUT[n0:], key=lambda o: G6.index(o[0]))
 
 L = ['【ユメモン】いま必要な絵の指示文　全部で%d枚' % len(OUT), '', '「共通の文」は、もうつないであります。1枚ぶんを、そのままコピーして使えます。', '']
 g = ''
