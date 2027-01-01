@@ -56,3 +56,24 @@ seq=()=>{if(!AC||AC.state!=='running'||document.hidden){if(AC)nt=AC.currentTime+
 sfx=(f=>k=>{if(!AC||!S.snd)return;const t=AC.currentTime,z=n=>55*2**(n/12);if(k==='win')return[0,4,7,12,16,19].forEach((n,i)=>osc(z(39+n),t+i*.08,.4,'triangle',.2));if(k==='lose')return[12,9,5,4].forEach((n,i)=>osc(z(27+n),t+i*.2,.45,'triangle',.2));if(k==='pet')return[0,5,9].forEach((n,i)=>osc(z(51+n),t+i*.06,.16,'sine',.16));return f(k)})(sfx);
 /* 電波がなくても遊べるように */
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* つぎの目的：地図の下に、いまの目あてと、そこまでの道。押すと、その場所を見せる */
+const yGoal=()=>{const c=S.clear,lv=Math.round(avgLv()),sp=k=>Object.keys(ND).find(q=>ND[q].t===(k[0]==='s'?'side':'night')&&(ND[q].sd===k||ND[q].nt===+k));if(S.run)return 0;
+ if(c<=YMAX){const s=STAGES[c];return{k:sp(''+c),t:`<b>${s.n}</b>の主を起こす`,s:`おすすめLv${s.lv}${lv<s.lv?`・いま${lv}`:''}`}}
+ const d=Object.keys(SDL).filter(k=>ND['o'+k].r<=CL()&&!S.sd[k]),r=d.filter(sdRdy)[0]||d[0];if(r)return{k:sp(r),t:`番外編「<b>${SIDE[r].n}</b>」`,s:sdRdy(r)?'いま、いどめる！':`お話の三びき ${3-sdMis(r).length}/3`};
+ for(let q=0;q<=CL();q++){const n=rgC(rgL(q));if(n.z)return{t:`<b>${MR[q].n}</b>の仲間をあつめる`,s:`あと${n.z}体`}}return{t:'まどろみ島の、いちばんのなかよし',s:'つぎの町を、まっていてね'}};
+mDock=(f=>()=>{f();const d=$('.mdock'),h=d&&$('.mhint',d),g=h&&yGoal();if(g)h.insertAdjacentHTML('beforebegin',`<button class="ygo" data-a="ygo"><i>つぎ</i><span>${g.t}</span><small>${g.s}</small></button>`)})(mDock);
+ACT.ygo=()=>{const g=yGoal(),v=$('.mview');if(!g||!g.k||!v||busy)return;const n=ND[g.k],pw=LS()?($('.mdock').offsetWidth||0):0;v.scrollTo({left:n.x*mK-(v.clientWidth-pw)/2,top:(n.y-MY0)*mK-v.clientHeight*.4,behavior:'smooth'});const m=mkOf(g.k);if(m){m.innerHTML=MARK;setTimeout(()=>{if(!mDs)m.innerHTML=''},2600)}setTimeout(()=>{if($('.mview')===v&&!busy&&!mDs)mPlace()},3200)};
+/* 個性が効いている札のしるし */
+const yKz=k=>B&&B.tm&&k.o>=0&&!k.sl&&!B.busy&&atkS(k.s)&&ksV(k,B.es[B.tg],free(k),cm(k))>1.001&&KZ[k.o][3]!=='light'&&KZ[k.o][3]!=='odd'&&KZ[k.o][3]!=='even'&&KZ[k.o][3]!=='high'?' ykz':'';
+/* もうすぐ進化 */
+lvRow=(f=>u=>{const o=S.own[u.id],n=o.lv<20?20:o.lv<40?40:0,z=n-o.lv;return u.id<YN&&n&&z<4?f(u).replace(/<\/div><\/div>$/,`<span class="yne">あと${z}レベルで進化！</span></div></div>`):f(u)})(lvRow);
+/* まけたときのひとこと */
+const yLt=()=>{const b=BN().length,n=Object.keys(S.own).length;if(b<3&&n>3+b)return'控えが、あいてるよ。「仲間」で3体まで決めておくと、だれかがねむっても、つづけられるよ〜。';return pick(['HPがへったまま歩くと、あぶないよ〜。こまめに宿で休もうね。','相手のふきだしの顔が、ねらわれてる子。赤い数字が大きいときは、防御の札をつかってみて〜。','弱点を突くと、相手はダウン。エナジーも札もふえるから、つづけて動けるよ〜。','つかれた子は、控えの子と入れかえて、休ませてあげようね。'])};
+/* 遊び方：知りたい所だけひらく */
+const YHP=[['地図を歩く',[['サイコロ','振ると、光ったマスから行き先をえらべる。何回でも振れて、来た道にももどれる。'],['つぎの目あて','ボタンの上に出るよ。押すと、その場所が見える。'],['宿','HPが全快して、たたかいのマスや宝箱が、もとにもどる。まけたときは、さいごに寄った宿へ。仲間も経験値もコインも、へらない。'],['おみせ','夢に持っていく道具が買える。「うわさ話」は、まだ仲間でない子を、近くによんでくれる。'],['ワープ','クリアした場所へは、どこからでも飛べる。']]],
+['仲間をふやす',[['話して誘う','性格に合う返事で、サイコロが有利に。ことわられても、三回めには、かならず仲間になる。'],['戦って誘う','つよいけれど、勝てばかならず仲間になる。'],['共鳴','おなじ子にまた会うと深まって、つよくなる。'],['町の仲間','左上の町の名まえを押すと、あとだれがいるかわかる。集めると、ごほうびも。'],['ゆめいろの子','めったに会えない、色ちがいの子。']]],
+['たたかい',[['出目と札','サイコロとおなじ数字の札は、共鳴してコスト0。エナジー1で、出目を1つ「ひねる」こともできる。'],['階段','前より大きい数字の札をつづけると、1段ごとに威力がふえる。'],['弱点','ふちの色と右上のしるしが、札の属性。弱点を突くとダウンして、エナジーと札がふえる。みんなダウンさせると、総攻撃かおさそい。'],['HPと控え','HPは1体ずつ。ふきだしの顔が、ねらわれている子。大技は、みんなに分かれて当たる。ねむった子は、控えの子と交代できる。'],['個性','仲間の顔を押すと、その子の個性がわかる。効いている札には「個性」のしるしが出る。']]],
+['育てる',[['進化','Lv20とLv40で、姿と名まえが変わる。'],['技','4レベルごとに、1つ覚える。たたかいに持っていけるのは、1体6枚まで。「札入れ」で入れかえられる。'],['札みがき','札の数字を、コインで好きな目に変えられる。'],['きずなパワー','共鳴を深めてコインをはらうと、威力とHPがのびる。だれでも4段まで。'],['おるすばん','いっしょに行かなかった子にも、経験値の半分が入る。']]],
+['お城と番外編',[['もやの門','中は、すごろくの盤と、主とのたたかい。朝までのターンに気をつけて、ゴールをめざそう。カードの数字でもすすめるけれど、使ったカードは、つぎのたたかいをお休みする。'],['主のくせ','主には、それぞれ「くせ」がある。弱点を突くと、とける。'],['番外編','道のはずれの、紫のマス。お話の三びきを仲間にすると入れる。Lvは決まった強さになって、弱点を突ける子は、控えもあわせて1体まで。勝つと、主が仲間になる。']]]];
+help=()=>note('遊び方',`<div class="yhp_">${YHP.map(([t,L],i)=>`<details ${i?'':'open'}><summary>${t}</summary>${L.map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('')}</details>`).join('')}</div>`,'とじる');

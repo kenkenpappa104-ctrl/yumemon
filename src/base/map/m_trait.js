@@ -38,6 +38,9 @@ const isB=id=>BSS.has(+id),kz=id=>KZ[id]||[100,100,100,null,0],kzN=id=>{const z=
 for(const s of SP)if(KZ[s.id])s.r=RARE.includes(s.id)?3:BSS.has(s.id)?5:2;
 // 札の強さ：攻撃の札は「こうげき」、防御と回復の札は「まもり」が効く
 const atkS=s=>{const q=SK[s];return!!(q&&(q.p||q.dp||q.bd))},pwS=(id,s)=>{const z=kz(id);return pow(id)*(atkS(s)?z[1]:z[2]*(1+ks(id,'supp')/100))/100};
+// 編成のおすすめに使う強さ：Lv・共鳴などの威力に、3つの配分も入れる
+const pwT=id=>{const z=kz(id);return pow(id)*(z[0]+z[1]+z[2])/300};
+bestP=()=>{const o=owned().sort((a,b)=>pwT(b)-pwT(a)).slice(0,12);let m=0,r=S.party;for(let a=0;a<o.length;a++)for(let b=a+1;b<o.length;b++)for(let c=b+1;c<o.length;c++){const p=[o[a],o[b],o[c]],L=LINK(p)[2],v=p.reduce((s,i)=>s+pwT(i)+(S.talk[i]?.12:0),0)*(L===1?1.1:L);if(v>m){m=v;r=p}}return r};
 /* 戦いの中 */
 const ksOn=k=>B&&B.tm&&k&&k.o>=0&&KZ[k.o]&&B.tm.includes(k.o);
 const ksV=(k,e,fr,c,o)=>{if(!ksOn(k))return 1;const[, , ,t,p]=KZ[k.o],q=1+p/100,n=B.uc-(o?1:0),r=hsG(k.o)/hpM(k.o),L=B.es.filter(x=>x.hp>0).length;switch(t){

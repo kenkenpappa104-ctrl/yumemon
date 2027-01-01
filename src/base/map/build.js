@@ -66,6 +66,7 @@ const P=[
 ["f_battle.js","'控えにも経験値の半分が入る'}</span>","'おるすばんの子にも、経験値の半分が入る'}</span>${wakeT()}"],
 ["f_battle.js"," B=null;const f=btEnd;btEnd=null;if(k===2){await clear()"," wake_h();B=null;const f=btEnd;btEnd=null;if(k===2){await clear()"],
 ["f_battle.js"," if(S.st.win>=1)await tut('tw'"," await tut('hp',['<b>HPは1体ずつ</b>だよ〜。相手のふきだしの<b>顔</b>が、ねらわれている子。左上の<b>赤い数字</b>が、受けるダメージね。','防御は、みんなを守るよ。<b>大技</b>は、みんなに分かれて当たるの。','HPがなくなった子は、ねむっちゃう。でも、<b>控えの子</b>がいれば、選んで交代できるよ。控えは「仲間」の画面で、3体まで決められるからね〜。']);if(S.st.win>=1)await tut('tw'"],
+['d_hub.js','const bestP=','let bestP='],['c_data.js','const lvRow=','let lvRow='],
 // 個性（m_trait.js）。★はなし
 ["c_data.js","s:s[0],pip:s[1],m:pow(id)})));const r=S.run","s:s[0],pip:s[1],m:pwS(id,s[0])})));const r=S.run"],
 ["c_data.js","const stars=r=>`<span class=\"stars\">${'★'.repeat(r)}</span>`;","const stars=()=>'';"],
