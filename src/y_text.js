@@ -17,7 +17,7 @@ exports.P=[
 // 休んだあとのひとこと・掛け声の帯（y_plus.js）
 ["toast('よく眠った。HPが全快した')","yNight()"],["let locked=0;const cutin=","let locked=0;let cutin="],
 // おたのしみ（y_plus.js）：ゆめいろ・連れ歩き
-["const art=","let art="],["const sfx=","let sfx="],["S.mp.w.push({id:pick(T.length?T:L),at})","S.mp.w.push({id:pick(T.length?T:L),at,...ySh()})"],["const t=gain(id,lv);save();sfx('win')","const t=yGot(w,gain(id,lv));save();sfx('win')"],
+["const art=","let art="],["const sfx=","let sfx="],["S.mp.w.push({id:pick(T.length?T:L),at})","S.mp.w.push({id:pick(T.length?T:L),at,...ySh()})"],["const t=rc?'':gain(id,lv);save();sfx('win')","const t=yGot(w,rc?'':gain(id,lv));save();sfx('win')"],
 ["<image href=\"${PIC[pk(w.id)]}\" x=\"-38\" y=\"-70\" width=\"76\" height=\"76\"/>","<image href=\"${PIC[pk(w.id)]}\" x=\"-38\" y=\"-70\" width=\"76\" height=\"76\" ${w.sh?`style=\"filter:${yFil(w.id)}\"`:''}/>${w.sh?`<g transform=\"translate(-38 -72) scale(.076)\">${yStar}</g>`:''}"],
 ["<g id=\"mpw\">","${yFolH()}<g id=\"mpw\">"],["px,${n.y-4}px)${now?';transition:none':''}`);const pw=","px,${n.y-4}px)${now?';transition:none':''}`);yFol(n,now);const pw="],
 ["stroke=\"#0d0b10\" stroke-opacity=\".75\" stroke-width=\"16\"/>","stroke=\"#7a5a58\" stroke-width=\"18\" stroke-linecap=\"round\"/>"],["stroke=\"#a8a294\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"9 9\"/>","stroke=\"#fff3d6\" stroke-width=\"11\" stroke-linecap=\"round\"/>"],
@@ -55,6 +55,8 @@ exports.P=[
 ].filter(p=>p[2]!==0);
 exports.V=[
 // かたい文を、やわらかく（もとの文のまま当てるので、いちばん上に置く）
+["s:'1体に話しかけ、成功すれば戦闘終了'", "s:`成功率 ${[...new Set(a.map(e=>ngR(e.id,B.lv,NGB)))].join('・')}%。成功すれば、たたかい終了`"],
+["'力を溜める'", "'ちからをためてる'"],
 ["勧誘ダイスの出目+1", "おさそいの成功率+8%"],
 ["勧誘ダイスの出目+3", "おさそいの成功率+24%"],
 ["勧誘の出目+1", "おさそいの成功率+8%"],
