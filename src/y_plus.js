@@ -77,3 +77,14 @@ const YHP=[['地図を歩く',[['サイコロ','振ると、光ったマスか�
 ['育てる',[['進化','Lv20とLv40で、姿と名まえが変わる。'],['技','4レベルごとに、1つ覚える。たたかいに持っていけるのは、1体6枚まで。「札入れ」で入れかえられる。'],['札みがき','札の数字を、コインで好きな目に変えられる。'],['きずなパワー','共鳴を深めてコインをはらうと、威力とHPがのびる。だれでも4段まで。'],['おるすばん','いっしょに行かなかった子にも、経験値の半分が入る。']]],
 ['お城と番外編',[['もやの門','中は、すごろくの盤と、主とのたたかい。朝までのターンに気をつけて、ゴールをめざそう。カードの数字でもすすめるけれど、使ったカードは、つぎのたたかいをお休みする。'],['主のくせ','主には、それぞれ「くせ」がある。弱点を突くと、とける。'],['番外編','道のはずれの、紫のマス。お話の三びきを仲間にすると入れる。Lvは決まった強さになって、弱点を突ける子は、控えもあわせて1体まで。勝つと、主が仲間になる。']]]];
 help=()=>note('遊び方',`<div class="yhp_">${YHP.map(([t,L],i)=>`<details ${i?'':'open'}><summary>${t}</summary>${L.map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('')}</details>`).join('')}</div>`,'とじる');
+/* 宿で休んだあと：仲間のひとこと（性格ごと。{b}＝いっしょに行く、ほかの子） */
+const YNT=[['よくねた〜！ きょうは、どこまで行く？','{b}、ねごとで「おかわり」って言ってたよ！','ゆめの中で、いちばん星にタッチしたんだ！','おふとん、とんでった！ でも、たのしかった！','{b}のとなり、あったかかった〜。'],
+['こわいゆめ、見なかった……。よかった……。','{b}が、ずっと、となりにいてくれたの……。','あの……おやすみって言えて、うれしかった……。','もうちょっとだけ……ねむっても、いい……？','{b}のいびき、ちょっと、おもしろかった……。'],
+['ふふん。ねがおも、かんぺきだったでしょう？','{b}ったら、ワタシのまくらを取ったのよ。……ゆるすけれど。','これで、元気いっぱい。さあ、ついてきて。','べつに、{b}がいるから、よくねむれたわけじゃないわ。','あさごはんは、とくべつなのをおねがいね。']];
+const yIc=i=>`<i style="background-image:url(${PIC[pk(i)]})${yOn(i)?';filter:'+yFil(i):''}"></i>`;
+const yNight=()=>{const T=S.party.filter(i=>i>=0&&S.own[i]),a=pick(T),o=T.filter(i=>i!==a),L=YNT[SP[a].per]||YNT[0],t=pick(o.length?L:L.filter(x=>!x.includes('{b}'))).replace('{b}',o.length?disp(pick(o)):'');
+ $$('.toast',fx).forEach(n=>n.remove());sfx('heal');el(`<div class="toast ynt">${yIc(a)}<span><small>${disp(a)}</small>「${t}」<em>HPが全快した</em></span></div>`,fx,2900)};
+/* 掛け声の帯：長いことばは、はみ出さない大きさに */
+cutin=(f=>(id,t)=>{const p=f(id,t),b=$$('.cut b',fx).pop();if(b){const w=app.clientWidth*(id>=0?.6:.84);b.style.whiteSpace='nowrap';if(b.scrollWidth>w)b.style.fontSize=Math.max(18,Math.floor(37*w/b.scrollWidth))+'px'}return p})(cutin);
+/* 表紙：いまのすすみぐあい */
+title=(f=>()=>{f();if(!S.intro)return;const c=$('.scr'),g=$('.go',c);if(!g)return;const T=S.party.filter(i=>i>=0&&S.own[i]);g.textContent='つづきから';g.insertAdjacentHTML('beforebegin',`<div class="yct">${T.map(yIc).join('')}<span><b>${MR[ND[S.mp.pos].r].n}</b>Lv${Math.round(avgLv())}・仲間 ${Object.keys(S.own).filter(i=>i<YN).length}体・晴らしたもや ${Math.min(S.clear,YMAX+1)}</span></div>`)})(title);
