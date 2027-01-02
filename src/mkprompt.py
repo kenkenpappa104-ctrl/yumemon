@@ -1,5 +1,5 @@
 # いま足りない絵の指示文を、そのままコピーできる形にまとめる：python3 src/mkprompt.py
-# docs/ の「絵の指示文」1・3・4・5・6 と art/ を見て、まだない絵だけを docs/いま必要な絵.txt と docs/prompts.html に書く。絵を足したら流しなおす
+# docs/ の「絵の指示文」1・3・4・5・6・7 と art/ を見て、まだない絵だけを docs/いま必要な絵.txt と docs/prompts.html に書く。絵を足したら流しなおす
 import html, json, os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 D = os.path.join(R, 'docs')
@@ -24,7 +24,7 @@ def monsters(t, g, ref):
     c = pick(t, '共通（モンスター・3段階）')
     for h, b in t:
         m = re.match(r'(?:主　)?(\S+?)（(\d+)）→ (\S+) → (\S+)(?:　(.*))?$', re.sub(r'　※.*', '', h))
-        if m and not all(f'n{m[2]}{s}' in HAVE for s in ('', 'b', 'c')):
+        if m and not all(('navi' if m[2] == '30' else 'n' + m[2]) + s in HAVE for s in ('', 'b', 'c')):  # モコロだけは navi・navib・navic
             OUT.append([g(m), f'{m[1]} → {m[3]} → {m[4]}', '横長 16:9', ref(m), c + '\n\n' + b])
 
 
@@ -73,6 +73,20 @@ for h, b in t6:
         OUT.append([G6[0 if m[2] == 'bg_4' else 3], f'背景　{m[1]}', '縦長 9:16', 'おかし火山など、できている町の背景' if m[2] == 'bg_4' else '音のない音楽堂など、できている番外編の背景', cb + '\n\n' + b])
 monsters([[h, b] for h, b in t3 if h.startswith('共通（モンスター')] + t6, lambda m: G6[0 if m[2] == '15' else 2 if int(m[2]) >= 50 else 1], lambda m: 'ポカニャなど、3段階を並べた1枚')
 OUT[n0:] = sorted(OUT[n0:], key=lambda o: G6.index(o[0]))
+
+# 6つ目の町：まくらの塔
+t7 = items('絵の指示文7（まくらの塔）.txt')
+G7 = ['さいごの町「まくらの塔」：先にほしい2枚', 'さいごの町：おわりの1枚絵', 'さいごの町：番外編の主', 'さいごの町：番外編の背景']
+ce = cb.replace('目の高さから、まっすぐ奥を見る構図。画面の下の三分の一は、キャラクターが重なるので、ものを少なくする。人やモンスター、文字は入れない。', '文字は入れない。')
+assert ce != cb  # おわりの絵だけは、人もモンスターも入れる
+n0 = len(OUT)
+for h, b in t7:
+    m = re.match(r'(\S+)（(bg_\w+)）$', h)
+    if m and m[2] not in HAVE:
+        k = m[2]
+        OUT.append([G7[0 if k == 'bg_5' else 1 if k == 'bg_end' else 3], f'{"1枚絵" if k == "bg_end" else "背景"}　{m[1]}', '縦長 9:16', '主人公・モコロ・ポカニャ・シズピョンの絵と、町の主の絵' if k == 'bg_end' else 'わたぐも遊園地など、できている町の背景' if k == 'bg_5' else '音のない音楽堂など、できている番外編の背景', (ce if k == 'bg_end' else cb) + '\n\n' + b])
+monsters([[h, b] for h, b in t3 if h.startswith('共通（モンスター')] + t7, lambda m: G7[0 if m[2] == '30' else 2], lambda m: 'いまのモコロの絵（かならず）と、3段階を並べた1枚' if m[2] == '30' else 'ポカニャなど、3段階を並べた1枚')
+OUT[n0:] = sorted(OUT[n0:], key=lambda o: G7.index(o[0]))
 
 L = ['【ユメモン】いま必要な絵の指示文　全部で%d枚' % len(OUT), '', '「共通の文」は、もうつないであります。1枚ぶんを、そのままコピーして使えます。', '']
 g = ''
