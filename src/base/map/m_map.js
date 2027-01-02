@@ -53,7 +53,7 @@ ACT.mtap=v=>{if(mDs){if(mDs.D.has(v))mDs.r(v);else toast('そこには、この�
 ACT.mroll=async()=>{if(busy)return;busy=true;if(S.run){if(await ask('<div class="pane">途中の夜があります。地図を歩きだすと、その盤は消えます。</div>',[{t:'やめておく'},{t:'歩きだす',c:'r'}])!==1){busy=false;return}S.run=null;save()}
  const n=d6();await showDie(n);const D=dest(S.mp.pos,n);let to=[...D.keys()][0];
  if(D.size>1){D.forEach((p,k)=>{mkOf(k).innerHTML=MARK+(p.length<n?`<g transform="translate(-34 -22)"><rect x="-19" y="-11" width="38" height="20" rx="4" fill="#e2b250" stroke="#000" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12" style="stroke:none;fill:#1a1210">寄る</text></g>`:'')});$('.scr').classList.add('sel');
-  $('.mdock').innerHTML=`<div class="mhint big">出目 <b>${n}</b>　光っているマスから、行き先をえらぶ</div>`;if(!mSee([...D.keys(),S.mp.pos]))$('.mdock .mhint').insertAdjacentHTML('beforeend','<small>地図を指で動かすと、先も見える</small>');to=await new Promise(r=>mDs={D,r});mDs=null;sfx('tap');$$('.mk').forEach(q=>q.innerHTML='');$('.scr').classList.remove('sel');mSee()}
+  $('.mdock').innerHTML=`<div class="mhint big">出目 <b>${n}</b>　光ったマスをえらんでね</div>`;if(!mSee([...D.keys(),S.mp.pos]))$('.mdock .mhint').insertAdjacentHTML('beforeend','<small>地図を指で動かすと、先も見える</small>');to=await new Promise(r=>mDs={D,r});mDs=null;sfx('tap');$$('.mk').forEach(q=>q.innerHTML='');$('.scr').classList.remove('sel');mSee()}
  $('.mdock').innerHTML='';for(const k of D.get(to)){S.mp.pos=k;mPlace();const b=$('#mpwb');b.classList.remove('hop');void b.getBoundingClientRect();b.classList.add('hop');sfx('hop');await sleep(250)}
  sfx('land');S.mp.pend=1;save();await sleep(200);await mLand()};
 ACT.mhere=async()=>{if(busy)return;busy=true;await mLand(1)};

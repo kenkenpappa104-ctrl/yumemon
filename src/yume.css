@@ -190,3 +190,11 @@ button.ybk{width:100%;border:0;font-family:inherit;font-size:inherit;cursor:poin
 .yem{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.06)}.yed.am .yem{opacity:1;transform:none;transition:opacity 2.6s .5s ease,transform 5s .5s ease-out}.yed::before{display:none}
 .yed p{align-self:start;margin:calc(11vh + env(safe-area-inset-top)) 0 0;color:#5a3350;text-shadow:0 0 6px #fff6e6,0 0 6px #fff6e6,0 0 14px #fff6e6,0 0 22px #fff6e6}.yed p.on{animation-delay:.1s}.yed p:first-of-type{z-index:1}.yed p.la{margin-top:calc(6vh + env(safe-area-inset-top))}.yed p.la b{color:#fff;text-shadow:none}.yed p.la i{color:#d2506e}.yed .yet{color:#5a3350;opacity:1;text-shadow:0 0 6px #fff6e6,0 0 6px #fff6e6,0 0 12px #fff6e6}
 @media (orientation:landscape){.yed::before{display:block;background:linear-gradient(#f2b9bd,#fbd0a0 55%,#ffe9b8);opacity:0;transition:opacity 2.6s .5s}.yed.am::before{opacity:1}.yem{left:50%;background-position:50% 56%;-webkit-mask:linear-gradient(90deg,#0000,#000 22%);mask:linear-gradient(90deg,#0000,#000 22%)}.yed p,.yed .yet{margin-right:48%}.yepr{right:50%}}
+/* 戦いの下の枠：上のあきを使って、ヒントの文が「来る・防御」に重ならないように */
+@media (orientation:landscape){.bdock .stat{top:calc(50% - 150px)}.bdock .info{top:calc(50% - 68px)}}
+@media (orientation:portrait){.stat{top:17px}.info{top:98px;right:112px}}
+/* せまいスマホの、地図の上の帯 */
+.mhud .mpl{flex:0 1 auto;min-width:0}.mhud .hpw{flex:1 0 auto;min-width:0}.hpl .n{white-space:nowrap}
+@media(max-width:379px){.mhud{gap:7px;padding-left:8px;padding-right:8px}.mpl{padding:5px 8px}.mpl b{font-size:14px}.mpl small{font-size:10.5px}.hpl>span:first-child{display:none}.hpl .n{font-size:15px}.mhud .hpw{padding-left:10px;padding-right:10px}.mhud .coin{padding:0 9px;font-size:16px}}
+.tls button small{font-weight:700}.tls .nw{color:#5a2438}.nc .kzb{font-size:9px;padding:1px 4px;margin-right:2px}.nc .kzb+.kzn{font-size:9.5px;letter-spacing:-.05em}
+@media(max-width:379px){.mt{zoom:.88}.hud .togo{font-size:11.5px;white-space:nowrap;letter-spacing:-.03em}}

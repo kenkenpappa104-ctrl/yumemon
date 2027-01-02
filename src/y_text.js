@@ -20,6 +20,8 @@ exports.P=[
 ["if(first)await say(i===5?30:-1,a2>=0?AFTER2[a2]:AFTER[i]);","if(first)await say(i===5?30:-1,a2>=0?AFTER2[a2]:AFTER[i]);if(first&&i===5)await yEnd();"],
 ["else if(n.t==='fog')await note('地図のはし','ここで、この地図はおしまい。零時の鐘が、遠くで<b>十三回</b>鳴った。<br><b>第二幕の地図は、準備中です。</b><br>それまでは、外伝の主や、地図のノクトを集め、育てて待とう。','わかった');","else if(n.t==='fog'){if(!await ask(`<div class=\"mt\">${rs('朝のはし')}</div><div class=\"pane\">雲の海のむこうが、金色に光っている。<br>ここから先は、<b>朝</b>。</div>`,[{t:'もういちど、朝を見る',c:'r'},{t:'まだ、夢の中にいる'}]))await yEnd()}"],
 ["<b>ダイス卿の見立て</b><br>${sd?bs?","<b>ダイス卿の見立て</b><br>${r.boss===30?'「ごめんね……。でも、もうすこしだけ、ねむってて」<br>サイコロを<b>ひねる</b>と、主の弱点も変わる。手札とおなじ属性を、ねらってみよう。':sd?bs?"],
+// はじめてのたたかいは、やさしい相手から（y_plus.js の yFst）
+["es:ids.map(i=>mkE(i,lv,k))","es:ids.map(i=>yFst(mkE(i,lv,k)))"],
 // 休んだあとのひとこと・掛け声の帯（y_plus.js）
 ["toast('よく眠った。HPが全快した')","yNight()"],["let locked=0;const cutin=","let locked=0;let cutin="],
 // おたのしみ（y_plus.js）：ゆめいろ・連れ歩き
