@@ -9,7 +9,9 @@ pk=id=>pkS(id,ySt(id));
 const ynm=(id,s)=>YEV[id]?YEV[id][s]:'？？？';
 SP.forEach((s,i)=>{if(i>=YN)return;Object.defineProperty(s,'d',{get:()=>{const t=ySt(i);return(t?YEV[i][t+2]:YNM[i][1]).replace(/。?$/,'。')},configurable:true});Object.defineProperty(s,'n',{get:()=>ynm(i,ySt(i)),configurable:true})});
 disp=id=>SP[id].n;
-const eSt=e=>Math.max(stL(e.lv),e.k===2?1:0),artE=e=>pic(pkS(e.id,eSt(e)),''),nmE=e=>ynm(e.id,eSt(e));
+const eSt=e=>e.k===2?(S.run&&S.run.rank?Math.max(1,stL(e.lv)):1):stL(e.lv),artE=e=>pic(pkS(e.id,eSt(e)),''),nmE=e=>ynm(e.id,eSt(e));
+// 主は、進化のまんなかの姿（物語の姿）で仲間になる。Lv40の進化は、遊ぶ人が見とどける
+gain=(f=>(id,lv)=>f(id,BSS.has(id)&&!S.own[id]?Math.min(39,lv):lv))(gain);
 // 進化の場面。見せた数を返す
 let evB=0;
 const evoFlush=async()=>{if(evB)return 0;evB=1;let c=0;try{for(const id of Object.keys(S.own).map(Number)){const o=S.own[id];if(id>=YN)continue;const a=ySt(id),b=stL(o.lv);if(b<=a)continue;c++;inc('evo');$$('.toast',fx).forEach(n=>n.remove());const A=pkS(id,a),Z=pkS(id,b),n0=ynm(id,a);

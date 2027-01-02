@@ -6,7 +6,7 @@ fresh=(f=>()=>({...f(),mp:freshM()}))(fresh);norm=(f=>d=>fixM(f(d)))(norm);fixM(
 rele=(f=>async(...a)=>S.run&&S.run.mp?undefined:f(...a))(rele);
 const open_=k=>ND[k].r<=S.clear&&!(ND[k].rq>S.clear),gate=k=>ND[k].t==='night'&&ND[k].nt>=S.clear;
 const mNx=k=>gate(k)?NX[k].filter(q=>ND[q].r<=ND[k].r&&open_(q)):NX[k].filter(open_);
-const wAt=k=>S.mp.w.find(w=>w.at===k),mLv=r=>STAGES[r].lv,mHP=()=>TM6().reduce((a,i)=>a+mpG(i),0);
+const wAt=k=>S.mp.w.find(w=>w.at===k),mLv=r=>{const l=STAGES[r].lv;return r&&S.clear<=r?Math.max(l-4,Math.min(l,Math.round(avgLv()))):l},mHP=()=>TM6().reduce((a,i)=>a+mpG(i),0);
 const toInn=()=>{S.mp.pos=S.mp.inn;S.mp.hf=1;S.mp.pend=0;save()};
 // ノクトを置く：まだ仲間でない者を優先する
 const free_=r=>Object.keys(ND).filter(k=>ND[k].r===r&&open_(k)&&!LM(ND[k].t)&&!wAt(k)&&k!==S.mp.pos);

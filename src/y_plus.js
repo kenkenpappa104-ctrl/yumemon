@@ -63,7 +63,7 @@ if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventList
 const yGoal=()=>{const c=S.clear,lv=Math.round(avgLv()),sp=k=>Object.keys(ND).find(q=>ND[q].t===(k[0]==='s'?'side':'night')&&(ND[q].sd===k||ND[q].nt===+k));if(S.run)return 0;
  if(c<=YMAX){const s=STAGES[c];return{k:sp(''+c),t:`<b>${s.n}</b>の主を起こす`,s:`おすすめLv${s.lv}${lv<s.lv?`・いま${lv}`:''}`}}
  const d=Object.keys(SDL).filter(k=>ND['o'+k].r<=CL()&&!S.sd[k]),r=d.filter(sdRdy)[0]||d[0];if(r)return{k:sp(r),t:`番外編「<b>${SIDE[r].n}</b>」`,s:sdRdy(r)?'いま、いどめる！':`お話の三びき ${3-sdMis(r).length}/3`};
- const dp=m=>{for(let q=0;q<=YMAX;q++){const k=S.rk[q]||0;if(k<m)return{k:sp(''+q),t:`<b>${STAGES[q].n}</b>の、深い夢`,s:`${RKN[k+1]}・おすすめLv${STAGES[q].lv+(k+1)*11}`}}},d1=dp(1);if(d1)return d1;
+ const dp=m=>{for(let q=0;q<=YMAX;q++){const k=S.rk[q]||0;if(k<m)return{k:sp(''+q),t:`<b>${STAGES[q].n}</b>の、深い夢`,s:`${RKN[k+1]}・おすすめLv${STAGES[q].lv+(k+1)*ydL(q)}`}}},d1=dp(1);if(d1)return d1;
  for(let q=0;q<=CL();q++){const n=rgC(rgL(q));if(n.z)return{t:`<b>${MR[q].n}</b>の仲間をあつめる`,s:`あと${n.z}体`}}const d3=dp(3);if(d3)return d3;return{t:'まどろみ島の、いちばんのなかよし',s:'また、夜に会おうね'}};
 mDock=(f=>()=>{f();const d=$('.mdock'),h=d&&$('.mhint',d),g=h&&yGoal();if(g)h.insertAdjacentHTML('beforebegin',`<button class="ygo" data-a="ygo"><i>つぎ</i><span>${g.t}</span><small>${g.s}</small></button>`)})(mDock);
 ACT.ygo=()=>{const g=yGoal(),v=$('.mview');if(!g||!g.k||!v||busy)return;const n=ND[g.k],pw=LS()?($('.mdock').offsetWidth||0):0;v.scrollTo({left:n.x*mK-(v.clientWidth-pw)/2,top:(n.y-MY0)*mK-v.clientHeight*.4,behavior:'smooth'});const m=mkOf(g.k);if(m){m.innerHTML=MARK;setTimeout(()=>{if(!mDs)m.innerHTML=''},2600)}setTimeout(()=>{if($('.mview')===v&&!busy&&!mDs)mPlace()},3200)};
