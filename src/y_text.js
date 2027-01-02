@@ -1,7 +1,7 @@
 // ユメモン版の言葉。P=ちょうどn回（ふつう1回）出る所の差し替え、V=ぜんぶ置きかえる言葉（上から順）、BUST=顔の切り出し [x,y,幅]（絵を1000として）
 exports.P=[
 // 図鑑から、設定資料集へ
-["<div class=\"body\">${dexGoal()}","<div class=\"body\">${dexGoal()}<a class=\"ybk\" href=\"book/\">設定資料集を読む<small>物語のおわりまでのっています</small></a>"],
+["<div class=\"body\">${dexGoal()}","<div class=\"body\">${dexGoal()}<button class=\"ybk yal\" data-a=\"yal\">思い出のえほん<small>クリアしたお話を、もういちど</small></button><a class=\"ybk\" href=\"book/\">設定資料集を読む<small>物語のおわりまでのっています</small></a>"],
 // セーブは別にする
 ["KEY='midnight-dice-map-v1'","KEY='yumemon-v1'"],["'MDM1.'+btoa","'YM1.'+btoa"],["/^MDM1\\./","/^YM1\\./"],
 // 合体はなし（遊ぶ人の依頼）。お願いの6番「合体する」は選ばれず、とちゅうのセーブからも外す
